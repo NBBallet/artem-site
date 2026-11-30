@@ -18,8 +18,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, results: [], error: "Некоректний запит" }, { status: 400 });
   if (!process.env.GITHUB_TOKEN)
     return NextResponse.json({ ok: false, results: [], error: "На сервері не заданий ключ GITHUB_TOKEN" }, { status: 500 });
-  if (mode === "translate" && !process.env.ANTHROPIC_API_KEY)
-    return NextResponse.json({ ok: false, results: [], error: "Немає ключа ANTHROPIC_API_KEY — опублікуй «Лише цією мовою»" }, { status: 500 });
+  if (mode === "translate" && !process.env.DEEPL_API_KEY && !process.env.ANTHROPIC_API_KEY)
+    return NextResponse.json({ ok: false, results: [], error: "Немає ключа DEEPL_API_KEY (і запасного ANTHROPIC_API_KEY) — опублікуй «Лише цією мовою»" }, { status: 500 });
   try {
     const out = await publishChanges({ lang, pagePath: String(body?.path ?? "").slice(0, 200), changes, mode });
     return NextResponse.json(out);

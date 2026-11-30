@@ -1,7 +1,8 @@
-import { applyEdits, directEdit, type Edit } from "./apply";
+import { applyEdits, detectLiteralKind, directEdit, escapeForContext, type Edit } from "./apply";
+import { deeplEnabled, deeplTranslate } from "./deepl";
 import { contextWindow, locate, type SourceFile } from "./locate";
 import { makeGitHub } from "./github";
-import { planPatch, type Excerpt, type Lang } from "./translate";
+import { planPatch, type Excerpt, type Lang, type PatchPlan } from "./translate";
 
 export const LANGS: Lang[] = ["uk", "en", "fr"];
 
@@ -104,6 +105,104 @@ export function excerptsFor(oldText: string, files: SourceFile[]) {
   return { matches, excerpts: unique };
 }
 
+
+/** Replaces one matched literal; a little context keeps `find` unique in the file. */
+function matchEdit(m: { path: string; start: number; end: number }, newText: string, files: Record<string, string>): Edit {
+  const content = files[m.path];
+  const kind = detectLiteralKind(content, m.start, m.path);
+  const raw = content.slice(m.start, m.end);
+  // Prefer the bare literal (no neighbours, so edits in sibling languages never collide).
+  if (content.indexOf(raw) === content.lastIndexOf(raw))
+    return { path: m.path, find: raw, replace: escapeForContext(newText, kind) };
+  const from = Math.max(0, m.start - 40), to = Math.min(content.length, m.end + 40);
+  return {
+    path: m.path,
+    find: content.slice(from, to),
+    replace: content.slice(from, m.start) + escapeForContext(newText, kind) + content.slice(m.end, to),
+  };
+}
+
+interface Sibling { path: string; jsonPath: JsonPath; lang: Lang; value: string }
+
+/** Whole-string siblings of a JSON leaf in the other languages (same rules as jsonSiblings). */
+function siblingLeaves(file: SourceFile, oldText: string, all: Map<string, SourceFile>): { whole: boolean; siblings: Sibling[] } {
+  let data: unknown;
+  try { data = JSON.parse(file.content); } catch { return { whole: false, siblings: [] }; }
+  const target = norm(oldText);
+  const hits = leaves(data).filter(([, v]) => norm(v).includes(target));
+  const out: Sibling[] = [];
+  const add = (f: SourceFile | undefined, path: JsonPath, lang: Lang) => {
+    if (!f) return;
+    let d: unknown;
+    try { d = JSON.parse(f.content); } catch { return; }
+    const val = getAt(d, path);
+    if (typeof val === "string" && val) out.push({ path: f.path, jsonPath: path, lang, value: val });
+  };
+  const whole = hits.length > 0 && hits.every(([, v]) => norm(v) === target);
+  for (const [path] of hits) {
+    path.forEach((seg, i) => {
+      if (typeof seg !== "string") return;
+      if ((LANGS as string[]).includes(seg))
+        for (const l of LANGS) if (l !== seg) add(file, [...path.slice(0, i), l, ...path.slice(i + 1)], l);
+      const m = /^(.*)(En|Uk|Fr)$/.exec(seg);
+      if (m && i === path.length - 1)
+        for (const s of ["En", "Uk", "Fr"]) if (s !== m[2]) add(file, [...path.slice(0, i), m[1] + s], s.toLowerCase() as Lang);
+    });
+    const dict = /^(.*\/)(en|uk|fr)\.json$/.exec(file.path);
+    if (dict) for (const l of LANGS) if (l !== dict[2]) add(all.get(`${dict[1]}${l}.json`), path, l);
+  }
+  return { whole, siblings: out };
+}
+
+/** DeepL planner. Handles the clean case deterministically: the edited text is a whole
+ *  string literal, and its translations are whole JSON strings in the same places.
+ *  Returns null when the case is not clean (partial text, code literals, a missing
+ *  language) — Claude then plans it, with the DeepL translations as hints. */
+export async function planDeepL(input: {
+  lang: Lang; oldText: string; newText: string; files: Record<string, string>; frExceptions: string[];
+}): Promise<(PatchPlan & { engine: "deepl" }) | null> {
+  const sources: SourceFile[] = Object.entries(input.files).filter(([p]) => isCopyFile(p)).map(([path, content]) => ({ path, content }));
+  const matches = locate(input.oldText, sources);
+  if (matches.length === 0 || matches.length > MAX_MATCHES) return null;
+  const edits: Edit[] = matches.map((m) => matchEdit(m, input.newText, input.files));
+  if (input.lang === "fr") return { engine: "deepl", edits, translated: [], note: "" };
+
+  const byPath = new Map(sources.map((f) => [f.path, f]));
+  const seen = new Set<string>();
+  const siblings: Sibling[] = [];
+  for (const m of matches) {
+    if (!m.path.endsWith(".json")) return null;
+    const { whole, siblings: sib } = siblingLeaves(byPath.get(m.path)!, input.oldText, byPath);
+    if (!whole) return null;
+    for (const s of sib) {
+      const k = `${s.path}:${s.jsonPath.join("/")}`;
+      if (!seen.has(k)) { seen.add(k); siblings.push(s); }
+    }
+  }
+  const others = LANGS.filter((l) => l !== input.lang);
+  if (!others.every((l) => siblings.some((s) => s.lang === l))) return null;
+
+  const translated: Lang[] = [];
+  const notes: string[] = [];
+  const cache = new Map<Lang, string>();
+  for (const s of siblings) {
+    if (s.lang === "fr" && input.frExceptions.some((x) => norm(x) === norm(s.value))) {
+      notes.push("Французький рядок із винятків не змінено — переклади сам, якщо треба.");
+      continue;
+    }
+    let t = cache.get(s.lang);
+    if (t === undefined) { t = await deeplTranslate(input.newText, input.lang, s.lang); cache.set(s.lang, t); }
+    const raw = JSON.stringify(s.value).slice(1, -1);
+    const content = input.files[s.path];
+    const at = content.indexOf(raw);
+    if (at < 0) return null;
+    if (content.indexOf(raw) !== content.lastIndexOf(raw)) return null;
+    edits.push({ path: s.path, find: raw, replace: JSON.stringify(t).slice(1, -1) });
+    if (!translated.includes(s.lang)) translated.push(s.lang);
+  }
+  return { engine: "deepl", edits, translated, note: [...new Set(notes)].join(" ") };
+}
+
 export type Mode = "translate" | "direct";
 
 export async function publishChanges(params: {
@@ -136,14 +235,23 @@ export async function publishChanges(params: {
       if (mode === "direct") {
         const d = directEdit(locate(c.old, searchable()), c.new, files);
         if (!d.ok) return d.reason === "not-found" ? { c, kind: "not-found" as const } : { c, kind: "ambiguous" as const, count: d.count };
-        return { c, kind: "plan" as const, plan: { edits: [d.edit], translated: [] as Lang[], note: "" } };
+        return { c, kind: "plan" as const, plan: { edits: [d.edit], translated: [] as Lang[], note: "" }, engine: "direct" as const };
       }
       const { matches, excerpts } = excerptsFor(c.old, searchable());
       if (matches.length === 0) return { c, kind: "not-found" as const };
       if (matches.length > MAX_MATCHES) return { c, kind: "ambiguous" as const, count: matches.length };
       try {
+        if (deeplEnabled()) {
+          try {
+            const plan = await planDeepL({ lang: params.lang, oldText: c.old, newText: c.new, files, frExceptions });
+            if (plan) return { c, kind: "plan" as const, plan, engine: "deepl" as const };
+          } catch (e) {
+            console.error("DeepL недоступний, переходжу на Claude:", e instanceof Error ? e.message : e);
+          }
+        }
+        if (!process.env.ANTHROPIC_API_KEY) throw new Error("DeepL не обробив цю правку, а ключа ANTHROPIC_API_KEY немає");
         const plan = await planPatch({ lang: params.lang, pagePath: params.pagePath, oldText: c.old, newText: c.new, excerpts, frExceptions });
-        return { c, kind: "plan" as const, plan };
+        return { c, kind: "plan" as const, plan, engine: "claude" as const };
       } catch (e) {
         return { c, kind: "error" as const, message: e instanceof Error ? e.message : String(e) };
       }
@@ -163,14 +271,28 @@ export async function publishChanges(params: {
     }
     if (p.kind === "error") { results.push({ ...base, status: "error", note: `Переклад не вдався: ${p.message.slice(0, 160)}` }); continue; }
 
-    const edits: Edit[] = [...p.plan.edits];
-    // Mirror copy.json edits into the generated cv-data.ts (same JSON escaping).
-    for (const e of p.plan.edits) if (e.path === CV_JSON && files[CV_TS]) edits.push({ ...e, path: CV_TS });
-    const r = applyEdits(files, edits);
-    const mirrorMisses = r.rejected.filter((x) => x.edit.path === CV_TS);
-    const realRejects = r.rejected.filter((x) => x.edit.path !== CV_TS);
-    if (r.applied.length === 0 || realRejects.length > 0) {
-      results.push({ ...base, status: "error", note: p.plan.note || "Не вдалося однозначно застосувати правку — нічого не змінено." });
+    const attempt = (plan: PatchPlan) => {
+      const edits: Edit[] = [...plan.edits];
+      // Mirror copy.json edits into the generated cv-data.ts (same JSON escaping).
+      for (const e of plan.edits) if (e.path === CV_JSON && files[CV_TS]) edits.push({ ...e, path: CV_TS });
+      const res = applyEdits(files, edits);
+      const miss = res.rejected.filter((x) => x.edit.path === CV_TS);
+      const real = res.rejected.filter((x) => x.edit.path !== CV_TS);
+      return { r: res, mirrorMisses: miss, realRejects: real, ok: res.applied.length > 0 && real.length === 0 };
+    };
+    let plan: PatchPlan = p.plan;
+    let tried = attempt(plan);
+    // DeepL edits that do not land cleanly are re-planned by Claude (if it has a key).
+    if (!tried.ok && p.engine === "deepl" && process.env.ANTHROPIC_API_KEY) {
+      try {
+        const { excerpts } = excerptsFor(p.c.old, searchable());
+        plan = await planPatch({ lang: params.lang, pagePath: params.pagePath, oldText: p.c.old, newText: p.c.new, excerpts, frExceptions });
+        tried = attempt(plan);
+      } catch { /* keep the failed DeepL attempt's verdict */ }
+    }
+    const { r, mirrorMisses, realRejects } = tried;
+    if (!tried.ok) {
+      results.push({ ...base, status: "error", note: plan.note || "Не вдалося однозначно застосувати правку — нічого не змінено." });
       continue;
     }
     files = r.files;
@@ -179,8 +301,8 @@ export async function publishChanges(params: {
       ...base,
       status: "applied",
       where: [...new Set(r.applied.map((e) => e.path))],
-      translated: p.plan.translated,
-      note: [p.plan.note, mirrorMisses.length ? "CV-дані не синхронізовано автоматично — Claude перегенерує." : ""].filter(Boolean).join(" ") || undefined,
+      translated: plan.translated,
+      note: [plan.note, mirrorMisses.length ? "CV-дані не синхронізовано автоматично — Claude перегенерує." : ""].filter(Boolean).join(" ") || undefined,
     });
   }
 

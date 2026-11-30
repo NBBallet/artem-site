@@ -102,3 +102,60 @@ test("free mode replaces one exact place and refuses shared text", async () => {
   assert.deepEqual(run("ANIMA", "Anima"), { ok: false, reason: "ambiguous", count: 2 });
   assert.deepEqual(run("немає", "x"), { ok: false, reason: "not-found", count: 0 });
 });
+
+import { deeplBase, protectNames, unprotect, glossaryEntries, deeplTranslate } from "../src/lib/site-editor/deepl.ts";
+import { planDeepL } from "../src/lib/site-editor/publish.ts";
+
+test("deepl: endpoint by key suffix, names protected and restored", () => {
+  assert.equal(deeplBase("abc:fx"), "https://api-free.deepl.com");
+  assert.equal(deeplBase("abc"), "https://api.deepl.com");
+  const p = protectNames("Artem Hordieiev & Newspaper Birds <3");
+  assert.match(p, /<span translate="no">Artem Hordieiev<\/span> &amp; <span translate="no">Newspaper Birds<\/span> &lt;3/);
+  assert.equal(unprotect(p), "Artem Hordieiev & Newspaper Birds <3");
+  assert.ok(glossaryEntries("uk", "fr").some(([a, b]) => a === "хореограф" && b === "chorégraphe"));
+  assert.ok(glossaryEntries("en", "fr").some(([a, b]) => a === "ICARE" && b === "ICARE"));
+});
+
+test("deepl: request shape (formal FR, html tags, glossary) and planner edits", async () => {
+  const calls: { url: string; body?: Record<string, unknown> }[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (url: string, init?: RequestInit) => {
+    const u = String(url);
+    const body = typeof init?.body === "string" && init.body.startsWith("{") ? JSON.parse(init.body) : undefined;
+    calls.push({ url: u, body });
+    if (u.endsWith("/v2/glossaries") && (!init || !init.method || init.method === "GET")) return new Response(JSON.stringify({ glossaries: [] }));
+    if (u.endsWith("/v2/glossaries")) return new Response(JSON.stringify({ glossary_id: "gid" }));
+    return new Response(JSON.stringify({ translations: [{ text: `<span translate="no">ICARE</span> — ${body?.target_lang}` }] }));
+  }) as typeof fetch;
+  try {
+    const out = await deeplTranslate("ICARE — новий", "uk", "fr", "k:fx");
+    assert.equal(out, "ICARE — FR");
+    const t = calls.find((c) => c.url.endsWith("/v2/translate"))!;
+    assert.match(t.url, /api-free/);
+    assert.equal(t.body?.formality, "prefer_more");
+    assert.equal(t.body?.tag_handling, "html");
+    assert.equal(t.body?.glossary_id, "gid");
+
+    process.env.DEEPL_API_KEY = "k:fx";
+    const files = {
+      "src/content/works.json": JSON.stringify([{ title: { en: "Old", uk: "Старе", fr: "Ancien" } }], null, 2),
+    };
+    const plan = await planDeepL({ lang: "uk", oldText: "Старе", newText: "Нове", files, frExceptions: [] });
+    assert.ok(plan);
+    assert.deepEqual([...plan.translated].sort(), ["en", "fr"]);
+    const r = applyEdits(files, plan.edits);
+    assert.equal(r.rejected.length, 0);
+    const d = JSON.parse(r.files["src/content/works.json"])[0].title;
+    assert.equal(d.uk, "Нове");
+    assert.equal(d.fr, "ICARE — FR");
+    assert.equal(d.en, "ICARE — EN-GB");
+    // fr exception stays
+    const p2 = await planDeepL({ lang: "uk", oldText: "Старе", newText: "Нове", files, frExceptions: ["Ancien"] });
+    assert.deepEqual(p2?.translated, ["en"]);
+    // partial text → not clean → null (Claude plans it)
+    assert.equal(await planDeepL({ lang: "uk", oldText: "Стар", newText: "Нов", files, frExceptions: [] }), null);
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.DEEPL_API_KEY;
+  }
+});

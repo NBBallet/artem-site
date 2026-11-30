@@ -1,0 +1,17 @@
+{
+  "_note": "Глосарій DeepL. names — не перекладати (однаково в усіх мовах). terms — пари «з>на»: {вихідний термін: переклад}. Зміна файлу = новий глосарій у DeepL автоматично.",
+  "names": [
+    "Artem Hordieiev", "Newspaper Birds", "MOZART25", "Mozart 25", "ICARE", "L'Envol d'Icare",
+    "Lorenzo il Magnifico", "Lorenzo", "Markevitch", "Capitole", "ANIMA", "Adios", "Carmen",
+    "Firebird", "Mercy", "Humans", "The Ants", "Les Fourmis", "Tarbes", "Toulouse", "Occitanie",
+    "Le Parvis", "Opéra national du Capitole", "SACD", "CHORÉGRAPHE"
+  ],
+  "terms": {
+    "en>fr": { "choreographer": "chorégraphe", "creation": "création", "company": "compagnie", "ballet": "ballet", "programmer": "programmateur", "premiere": "première", "revival": "reprise" },
+    "uk>fr": { "хореограф": "chorégraphe", "створення": "création", "компанія": "compagnie", "прем'єра": "première", "прем’єра": "première", "балет": "ballet" },
+    "fr>en": { "chorégraphe": "choreographer", "création": "creation", "compagnie": "company" },
+    "fr>uk": { "chorégraphe": "хореограф", "création": "створення", "compagnie": "компанія" },
+    "en>uk": { "choreographer": "хореограф", "premiere": "прем’єра", "company": "компанія" },
+    "uk>en": { "хореограф": "choreographer", "прем'єра": "premiere", "прем’єра": "premiere", "балет": "ballet" }
+  }
+}
