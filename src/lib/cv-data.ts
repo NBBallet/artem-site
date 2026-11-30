@@ -341,7 +341,7 @@ export const cvData = {
         "firebird": {
           "title": "FIREBIRD",
           "music": "Igor Stravinsky",
-          "format": "Full-length ballet · original staging concept",
+          "format": "A full-length ballet. The choreographer’s stage concept",
           "status": "In development"
         }
       },
@@ -602,7 +602,7 @@ export const cvData = {
         "firebird": {
           "title": "L'OISEAU DE FEU",
           "music": "Igor Stravinsky",
-          "format": "Ballet de grand format · conception scénique originale",
+          "format": "Un ballet intégral. Une conception scénique originale",
           "status": "En développement"
         }
       },
@@ -863,7 +863,7 @@ export const cvData = {
         "firebird": {
           "title": "ЖАР-ПТИЦЯ",
           "music": "Ігор Стравінський",
-          "format": "Повнометражний балет. Авторська постановочна концепція",
+          "format": "Повнометражний балет. Авторська сценічна концепція",
           "status": "У розробці"
         }
       },
