@@ -44,4 +44,6 @@ export const DRAFT_FIREBIRD =
  * зібрані з речень CV. Лише EN і FR. Показується після «так» Артема.
  *     NEXT_PUBLIC_DRAFT_WHO_IS=1 npm run dev
  */
-export const DRAFT_WHO_IS = process.env.NEXT_PUBLIC_DRAFT_WHO_IS === "1";
+export const DRAFT_WHO_IS =
+  process.env.NEXT_PUBLIC_DRAFT_WHO_IS === "1" ||
+  process.env.NEXT_PUBLIC_SITE_ENV === "preview";
