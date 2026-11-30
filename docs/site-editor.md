@@ -15,7 +15,8 @@
    Esc повертає блок як був, «Скасувати» — всю сторінку.
 4. Дві кнопки публікації:
    - **«Опублікувати з перекладом»** — правка + переклад в інші мови одразу
-     (Claude через `ANTHROPIC_API_KEY`, ≈ 5–20 центів за публікацію).
+     (DeepL через `DEEPL_API_KEY`; Claude — запасний, ≈ 5–20 центів за правку, якщо DeepL
+     не впорався).
    - **«Лише цією мовою»** — безкоштовно, без Claude: текст замінюється тільки
      там, де він стоїть дослівно, і тільки якщо таке місце одне. Переклад в інші
      мови стає дорученням у GitHub Issues (мітка `правка-сайту`), Claude вносить
@@ -41,8 +42,10 @@ POST /api/edit/publish
   → читає з GitHub усі файли з текстами (src/content, src/dictionaries,
     src/lib/*.ts, src/app/**/*.tsx, src/components, design/cv/copy.json)
   → шукає старий текст (пробіли, лапки, HTML-сутності, екранування)
-  → [з перекладом] Claude (claude-opus-5-5) отримує уривки, де текст живе, і повертає
-    точні заміни: сама правка + переклад в інші мови на тих самих місцях
+  → [з перекладом] DeepL: якщо текст — ціла JSON-стрічка з братами-мовами (title.en/uk/fr,
+    ключі …En/Uk/Fr, src/dictionaries/*.json), код сам ставить правку й переклади DeepL;
+    інакше (частина стрічки, текст у .tsx/.ts) і при будь-якій помилці DeepL — Claude
+    (claude-opus-5-5) отримує уривки й повертає точні заміни (правка + переклад)
   → кожна заміна має збігтися в файлі рівно один раз, інакше нічого не пишеться
   → один коміт у гілку деплою (main у продакшні, своя гілка в preview)
   → Vercel перебудовує сайт, /api/edit/status стежить за деплоєм
@@ -50,14 +53,34 @@ POST /api/edit/publish
 
 Код: `src/lib/site-editor/` · панель: `src/components/SiteEditor.tsx` ·
 вхід: `src/app/edit/page.tsx` · маршрути: `src/app/api/edit/*`.
-Тести: `node --test test/site-editor.test.ts`.
+Тести: `npx tsx --test test/site-editor.test.ts`.
+
+## Переклад: DeepL + запасний Claude
+
+- Код: `src/lib/site-editor/deepl.ts` (виклик API, глосарій), `planDeepL` у `publish.ts`.
+- Ендпоінт за ключем: суфікс `:fx` → `api-free.deepl.com`, інакше `api.deepl.com`.
+- Запит: `tag_handling=html`, `preserve_formatting`, `formality=prefer_more` для FR,
+  глосарій пари мов. Імена додатково загортаються в `<span translate="no">`.
+- Глосарій — `src/content/deepl-glossary.json`: `names` (Artem Hordieiev, Newspaper Birds,
+  MOZART25, ICARE, Lorenzo, Markevitch, Capitole… не перекладаються) і `terms` по парах
+  (`uk>fr`: хореограф → chorégraphe, створення → création…). Зміна файлу = новий глосарій
+  у DeepL автоматично (ім'я містить хеш; старі видаляються). Якщо DeepL відмовив у
+  глосарії — переклад іде лише із захистом імен.
+- Винятки `fr-exceptions.json` DeepL не перекриває: такий французький рядок лишається.
+- Claude підхоплює правку, коли: немає `DEEPL_API_KEY`; DeepL повернув помилку; правка —
+  частина стрічки або живе в коді (.tsx/.ts); вставка DeepL не лягла однозначно.
+  Потрібен `ANTHROPIC_API_KEY`.
+- Ціна: DeepL API Free — 500 000 знаків на місяць безкоштовно (правка ≈ 100–500 знаків);
+  Pro — 4,99 €/міс + 20 € за 1 млн знаків (перевірити на deepl.com/pro). Французька —
+  переклад «як є», не адаптація під програматора: що має звучати інакше — у `fr-exceptions.json`.
 
 ## Змінні середовища у Vercel (Production і Preview)
 
 | Змінна | Що це |
 |---|---|
 | `EDIT_PASSWORD` | пароль входу. Зміна пароля розлогінює всі пристрої |
-| `ANTHROPIC_API_KEY` | ключ для перекладу правок (без нього працює лише «Лише цією мовою») |
+| `DEEPL_API_KEY` | основний переклад правок (ключ Free закінчується на `:fx`) |
+| `ANTHROPIC_API_KEY` | запасний переклад (Claude); без обох ключів працює лише «Лише цією мовою» |
 | `GITHUB_TOKEN` | fine-grained токен тільки на `NBBallet/artem-site`: Contents — read/write, Issues — read/write, Deployments — read |
 
 Необов'язкова `EDIT_BRANCH` явно задає гілку для комітів. Без неї береться

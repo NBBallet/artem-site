@@ -290,7 +290,7 @@ export async function publishChanges(params: {
         tried = attempt(plan);
       } catch { /* keep the failed DeepL attempt's verdict */ }
     }
-    const { r, mirrorMisses, realRejects } = tried;
+    const { r, mirrorMisses } = tried;
     if (!tried.ok) {
       results.push({ ...base, status: "error", note: plan.note || "Не вдалося однозначно застосувати правку — нічого не змінено." });
       continue;
