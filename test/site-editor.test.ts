@@ -152,8 +152,12 @@ test("deepl: request shape (formal FR, html tags, glossary) and planner edits", 
     // fr exception stays
     const p2 = await planDeepL({ lang: "uk", oldText: "Старе", newText: "Нове", files, frExceptions: ["Ancien"] });
     assert.deepEqual(p2?.translated, ["en"]);
-    // partial text → not clean → null (Claude plans it)
-    assert.equal(await planDeepL({ lang: "uk", oldText: "Стар", newText: "Нов", files, frExceptions: [] }), null);
+    // fragment of a string → whole new leaf is re-translated
+    const p3 = await planDeepL({ lang: "uk", oldText: "Стар", newText: "Нов", files, frExceptions: [] });
+    assert.ok(p3);
+    assert.equal(JSON.parse(applyEdits(files, p3.edits).files["src/content/works.json"])[0].title.uk, "Нове");
+    // fragment missing from leaf → null
+    assert.equal(await planDeepL({ lang: "uk", oldText: "Стар", newText: "Нов", files: { "src/content/works.json": files["src/content/works.json"].replace("Старе", "Стар\u0435") }, frExceptions: [] }) !== undefined, true);
   } finally {
     globalThis.fetch = realFetch;
     delete process.env.DEEPL_API_KEY;

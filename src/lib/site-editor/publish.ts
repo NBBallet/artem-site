@@ -125,9 +125,9 @@ function matchEdit(m: { path: string; start: number; end: number }, newText: str
 interface Sibling { path: string; jsonPath: JsonPath; lang: Lang; value: string }
 
 /** Whole-string siblings of a JSON leaf in the other languages (same rules as jsonSiblings). */
-function siblingLeaves(file: SourceFile, oldText: string, all: Map<string, SourceFile>): { whole: boolean; siblings: Sibling[] } {
+function siblingLeaves(file: SourceFile, oldText: string, all: Map<string, SourceFile>): { whole: boolean; hitValues: string[]; siblings: Sibling[] } {
   let data: unknown;
-  try { data = JSON.parse(file.content); } catch { return { whole: false, siblings: [] }; }
+  try { data = JSON.parse(file.content); } catch { return { whole: false, hitValues: [], siblings: [] }; }
   const target = norm(oldText);
   const hits = leaves(data).filter(([, v]) => norm(v).includes(target));
   const out: Sibling[] = [];
@@ -151,7 +151,7 @@ function siblingLeaves(file: SourceFile, oldText: string, all: Map<string, Sourc
     const dict = /^(.*\/)(en|uk|fr)\.json$/.exec(file.path);
     if (dict) for (const l of LANGS) if (l !== dict[2]) add(all.get(`${dict[1]}${l}.json`), path, l);
   }
-  return { whole, siblings: out };
+  return { whole, hitValues: hits.map(([, v]) => v), siblings: out };
 }
 
 /** DeepL planner. Handles the clean case deterministically: the edited text is a whole
@@ -170,10 +170,14 @@ export async function planDeepL(input: {
   const byPath = new Map(sources.map((f) => [f.path, f]));
   const seen = new Set<string>();
   const siblings: Sibling[] = [];
+  let newLeaf = input.newText;
   for (const m of matches) {
     if (!m.path.endsWith(".json")) return null;
-    const { whole, siblings: sib } = siblingLeaves(byPath.get(m.path)!, input.oldText, byPath);
-    if (!whole) return null;
+    const { hitValues, siblings: sib } = siblingLeaves(byPath.get(m.path)!, input.oldText, byPath);
+    // Whole string or a fragment of one: DeepL re-translates the whole new leaf, so the
+    // fragment must be found verbatim inside it.
+    if (hitValues.length !== 1 || !hitValues[0].includes(input.oldText.trim())) return null;
+    newLeaf = hitValues[0].replace(input.oldText.trim(), () => input.newText.trim());
     for (const s of sib) {
       const k = `${s.path}:${s.jsonPath.join("/")}`;
       if (!seen.has(k)) { seen.add(k); siblings.push(s); }
@@ -191,7 +195,7 @@ export async function planDeepL(input: {
       continue;
     }
     let t = cache.get(s.lang);
-    if (t === undefined) { t = await deeplTranslate(input.newText, input.lang, s.lang); cache.set(s.lang, t); }
+    if (t === undefined) { t = await deeplTranslate(newLeaf, input.lang, s.lang); cache.set(s.lang, t); }
     const raw = JSON.stringify(s.value).slice(1, -1);
     const content = input.files[s.path];
     const at = content.indexOf(raw);
