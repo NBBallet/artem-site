@@ -179,3 +179,13 @@ test("deepl: request shape (formal FR, html tags, glossary) and planner edits", 
     delete process.env.DEEPL_API_KEY;
   }
 });
+
+import { engineLabel } from "../src/lib/site-editor/publish.ts";
+
+test("engine proof label follows the real path", () => {
+  assert.equal(engineLabel("deepl", ["en", "fr"]), "Переклад: DeepL");
+  assert.equal(engineLabel("deepl", []), "Без перекладу");
+  assert.equal(engineLabel("direct", []), "Без перекладу");
+  assert.equal(engineLabel("claude", ["en"]), "Переклад: Claude");
+  assert.equal(engineLabel("claude", ["en"], "помилка DeepL: 403"), "Переклад: Claude (помилка DeepL: 403)");
+});

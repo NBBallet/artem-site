@@ -29,6 +29,8 @@ export interface ChangeResult {
   status: "applied" | "not-found" | "ambiguous" | "error";
   where?: string[];
   translated?: string[];
+  /** Рядок-доказ: «Переклад: DeepL» / «Переклад: Claude (…)» / «Без перекладу». */
+  engine?: string;
   note?: string;
 }
 
@@ -211,6 +213,13 @@ export async function planDeepL(input: {
 
 export type Mode = "translate" | "direct";
 
+/** Proof of the engine that really planned a change (also shown in the commit and report). */
+export function engineLabel(engine: "deepl" | "claude" | "direct", translated: string[], reason?: string): string {
+  if (engine === "direct" || (engine === "deepl" && translated.length === 0)) return "Без перекладу";
+  if (engine === "deepl") return "Переклад: DeepL";
+  return `Переклад: Claude${reason ? ` (${reason})` : ""}`;
+}
+
 export async function publishChanges(params: {
   lang: Lang;
   pagePath: string;
@@ -247,17 +256,19 @@ export async function publishChanges(params: {
       if (matches.length === 0) return { c, kind: "not-found" as const };
       if (matches.length > MAX_MATCHES) return { c, kind: "ambiguous" as const, count: matches.length };
       try {
+        let reason = deeplEnabled() ? "DeepL не взяв цю правку" : "немає DEEPL_API_KEY";
         if (deeplEnabled()) {
           try {
             const plan = await planDeepL({ lang: params.lang, oldText: c.old, newText: c.new, files, frExceptions });
             if (plan) return { c, kind: "plan" as const, plan, engine: "deepl" as const };
           } catch (e) {
             console.error("DeepL недоступний, переходжу на Claude:", e instanceof Error ? e.message : e);
+            reason = `помилка DeepL: ${(e instanceof Error ? e.message : String(e)).slice(0, 80)}`;
           }
         }
         if (!process.env.ANTHROPIC_API_KEY) throw new Error("DeepL не обробив цю правку, а ключа ANTHROPIC_API_KEY немає");
         const plan = await planPatch({ lang: params.lang, pagePath: params.pagePath, oldText: c.old, newText: c.new, excerpts, frExceptions });
-        return { c, kind: "plan" as const, plan, engine: "claude" as const };
+        return { c, kind: "plan" as const, plan, engine: "claude" as const, reason };
       } catch (e) {
         return { c, kind: "error" as const, message: e instanceof Error ? e.message : String(e) };
       }
@@ -287,6 +298,8 @@ export async function publishChanges(params: {
       return { r: res, mirrorMisses: miss, realRejects: real, ok: res.applied.length > 0 && real.length === 0 };
     };
     let plan: PatchPlan = p.plan;
+    let engine: "deepl" | "claude" | "direct" = p.engine;
+    let reason = p.engine === "claude" ? p.reason : undefined;
     let tried = attempt(plan);
     // DeepL edits that do not land cleanly are re-planned by Claude (if it has a key).
     if (!tried.ok && p.engine === "deepl" && process.env.ANTHROPIC_API_KEY) {
@@ -294,6 +307,8 @@ export async function publishChanges(params: {
         const { excerpts } = excerptsFor(p.c.old, searchable());
         plan = await planPatch({ lang: params.lang, pagePath: params.pagePath, oldText: p.c.old, newText: p.c.new, excerpts, frExceptions });
         tried = attempt(plan);
+        engine = "claude";
+        reason = "вставка DeepL не лягла однозначно";
       } catch { /* keep the failed DeepL attempt's verdict */ }
     }
     const { r, mirrorMisses } = tried;
@@ -308,6 +323,7 @@ export async function publishChanges(params: {
       status: "applied",
       where: [...new Set(r.applied.map((e) => e.path))],
       translated: plan.translated,
+      engine: engineLabel(engine, plan.translated, reason),
       note: [plan.note, mirrorMisses.length ? "CV-дані не синхронізовано автоматично — Claude перегенерує." : ""].filter(Boolean).join(" ") || undefined,
     });
   }
@@ -324,6 +340,7 @@ export async function publishChanges(params: {
       `правка з сайту (${params.lang}, ${params.pagePath}): «${clip(first.old)}» → «${clip(first.new)}»` +
       (params.changes.length > 1 ? ` і ще ${params.changes.length - 1}` : "") +
       (mode === "direct" ? "\n\nБез перекладу: інші мови — дорученням для Claude." : "") +
+      "\n\n" + [...new Set(results.filter((r) => r.status === "applied" && r.engine).map((r) => r.engine))].join("\n") +
       "\n\nВнесено редактором на сайті (/edit).",
     author: { name: "Artem Hordieiev (редактор сайту)", email: "site-editor@hordieiev.art" },
   });
