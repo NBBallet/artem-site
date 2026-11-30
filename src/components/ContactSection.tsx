@@ -54,7 +54,7 @@ export default function ContactSection({
             WhatsApp
           </p>
           <p className="t-meta-c text-[13px] mt-1.5">
-            {fr ? "Écrire" : uk ? "Написати" : "Message"}
+            {locale === "de" ? "Nachricht" : fr ? "Écrire" : uk ? "Написати" : "Message"}
           </p>
         </div>
       </button>

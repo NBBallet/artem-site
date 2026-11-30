@@ -3,6 +3,8 @@ import Image from "next/image";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { getWorks } from "@/lib/works";
 import { getSiteSettings } from "@/lib/settings";
+import { localizeSettings } from "@/lib/de-content";
+import { pathLang } from "@/lib/de-pages";
 import { cvData } from "@/lib/cv-data";
 import { CV_DOWNLOAD } from "@/lib/cv-files";
 import Tryzub from "@/components/Tryzub";
@@ -23,11 +25,14 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
+  const de = lang === "de";
   return buildMetadata({
     lang: hasLocale(lang) ? lang : "en",
     path: "",
-    title: "Artem Hordieiev — Choreographer",
-    description: "Ukrainian choreographer. Dance about who we truly are.",
+    title: de ? "Artem Hordieiev — Choreograf" : "Artem Hordieiev — Choreographer",
+    description: de
+      ? "Ukrainischer Choreograf. Tanz über das, was wir wirklich sind."
+      : "Ukrainian choreographer. Dance about who we truly are.",
   });
 }
 
@@ -38,11 +43,13 @@ export default async function HomePage({
 }) {
   const { lang } = await params;
   const locale = lang as Locale;
-  const [t, rawWorks, settings] = await Promise.all([
+  const [t, rawWorks, rawSettings] = await Promise.all([
     getDictionary(locale),
     getWorks(),
     getSiteSettings(),
   ]);
+  /* de: німецькі тексти замість EN-полів (src/lib/de-content.ts) */
+  const settings = localizeSettings(rawSettings, locale);
 
   // Inject Notion poster images and corrected year for imageless works
   const works = rawWorks.map((w) => {
@@ -122,7 +129,7 @@ export default async function HomePage({
             return (
             <Link
               key={work.slug}
-              href={`/${lang}/works/${work.slug}`}
+              href={pathLang(lang, `/works/${work.slug}`)}
               className="group block bg-[#111] border border-[#222] rounded-lg overflow-hidden hover:border-brand-red/40 transition-colors"
             >
               <div className="aspect-[16/10] relative overflow-hidden bg-[#1a1a1a]">

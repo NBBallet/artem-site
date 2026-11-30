@@ -5,7 +5,7 @@
 // буває з Notion-полями (див. AGENTS.md). Джерело тих самих текстів для PDF —
 // CHORÉGRAPHE/03 Товари/fiches.json; змінюючи тут, змінити і там.
 
-import type { Locale } from "@/lib/i18n";
+import type { TextLocale as Locale } from "@/lib/i18n";
 
 export type Availability = "now" | "season" | "development";
 

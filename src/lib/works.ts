@@ -1,21 +1,52 @@
+import { DE_WORKS } from "@/lib/de-content";
+
 export interface WorkVideo {
   id: string;
-  title: { en: string; uk: string; fr: string };
+  title: { en: string; uk: string; fr: string; de: string };
 }
 
 export interface Work {
   slug: string;
-  title: { en: string; uk: string; fr: string };
-  subtitle: { en: string; uk: string; fr: string };
+  title: { en: string; uk: string; fr: string; de: string };
+  subtitle: { en: string; uk: string; fr: string; de: string };
   year: string;
   music: string;
-  description: { en: string; uk: string; fr: string };
+  description: { en: string; uk: string; fr: string; de: string };
   image: string;
   videos?: WorkVideo[];
   gallery?: string[]; // array of image URLs for horizontal slider
 }
 
-export const works: Work[] = [
+/** Стан запису до додавання німецької: `de` ще немає (див. withDe). */
+type Raw<T> = T extends { de: string } ? Omit<T, "de"> : T;
+type RawWork = Omit<Work, "title" | "subtitle" | "description" | "videos"> & {
+  title: Raw<Work["title"]>;
+  subtitle: Raw<Work["subtitle"]>;
+  description: Raw<Work["description"]>;
+  videos?: { id: string; title: Raw<WorkVideo["title"]> }[];
+};
+
+/**
+ * Додає німецьку: для ICARE і MOZART 25 — переклад із de-content.ts, для решти
+ * творів німецька = англійська (їхніх сторінок німецькою немає, посилання
+ * веде на EN — src/lib/de-pages.ts). Викликається і для записів із Notion.
+ */
+export function withDe(w: RawWork | Work): Work {
+  const de = DE_WORKS[w.slug];
+  const raw = w as RawWork;
+  return {
+    ...raw,
+    title: { ...raw.title, de: de?.title ?? raw.title.en },
+    subtitle: { ...raw.subtitle, de: de?.subtitle ?? raw.subtitle.en },
+    description: { ...raw.description, de: de?.description ?? raw.description.en },
+    videos: raw.videos?.map((v, i) => ({
+      ...v,
+      title: { ...v.title, de: de?.videos?.[i] ?? v.title.en },
+    })),
+  };
+}
+
+const rawWorks: RawWork[] = [
   {
     slug: "the-ants",
     title: { en: "The Ants", uk: "Мурахі", fr: "Les Fourmis" },
@@ -315,6 +346,9 @@ export const works: Work[] = [
   },
 ];
 
+export const works: Work[] = rawWorks.map(withDe);
+
+
 export function getWorkBySlug(slug: string): Work | undefined {
   return works.find((w) => w.slug === slug);
 }
@@ -343,12 +377,12 @@ export async function getWorks(): Promise<Work[]> {
         !nw.image.includes("prod-files-secure") &&
         !nw.image.includes("amazonaws.com") &&
         !nw.image.includes("artic.edu");
-      return {
+      return withDe({
         ...nw,
         image: imageOk ? nw.image : (sw.image || ""),
         videos: sw.videos ?? nw.videos,
         gallery: sw.gallery ?? nw.gallery,
-      };
+      });
     });
     _cachedWorks = merged;
     return merged;

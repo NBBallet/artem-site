@@ -80,7 +80,7 @@ export default function MarqueeCTA({
               className="text-[clamp(9px,1vw,12px)] tracking-[4px] uppercase group-hover:opacity-70 transition-opacity"
               style={{ fontFamily: "NAMU-1400, serif", color: accentColor }}
             >
-              {locale === "fr" ? "Suivant" : locale === "uk" ? "Наступна" : "Next"}
+              {locale === "de" ? "Weiter" : locale === "fr" ? "Suivant" : locale === "uk" ? "Наступна" : "Next"}
             </span>
             <svg
               width="13" height="13" viewBox="0 0 24 24"

@@ -13,7 +13,7 @@
 
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import type { Locale } from "@/lib/i18n";
+import { textLocale, type Locale } from "@/lib/i18n";
 import copy from "../../../design/firebird/copy.json";
 import * as art from "./art";
 import type { Art } from "./art";
@@ -196,7 +196,7 @@ const ARCH_NAME = [GRANAT_D, CREAM, "#000", CREAM];
 const SCENE_IMG = ["roerich-mother.webp", "lissitzky-wedge.webp", "roerich-himalayas.webp"];
 
 export default function FirebirdLanding({ locale }: { locale: Locale }) {
-  const c: Copy = copy[locale];
+  const c: Copy = copy[textLocale(locale)];
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
   const ref = c.ref_title.split(" — ");
   const refLines = ref.length === 2 ? [`${ref[0]} —`, ref[1]] : [c.ref_title];

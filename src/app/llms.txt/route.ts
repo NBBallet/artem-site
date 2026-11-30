@@ -26,7 +26,7 @@ export function GET() {
     "",
     en["about.collabP2"],
     "",
-    "The site is available in English (/en), French (/fr) and Ukrainian (/uk).",
+    "The site is available in English (/en) and French (/fr); selected pages — the home page, ICARE and the CV — also in German (/de).",
     "",
     "## Works",
     "",
@@ -37,7 +37,7 @@ export function GET() {
     "",
     "## About",
     "",
-    `- [Artistic CV](${absoluteUrl(localePath("en", "/cv"))}): biography, productions, collaborations (also in [French](${absoluteUrl(localePath("fr", "/cv"))}) and [Ukrainian](${absoluteUrl(localePath("uk", "/cv"))}))`,
+    `- [Artistic CV](${absoluteUrl(localePath("en", "/cv"))}): biography, productions, collaborations (also in [French](${absoluteUrl(localePath("fr", "/cv"))}) and [German](${absoluteUrl(localePath("de", "/cv"))}))`,
     `- [Contact](${absoluteUrl(localePath("en"))}#contact): ${en["contact.subtitle"]}`,
     "",
   ];

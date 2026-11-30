@@ -700,14 +700,14 @@ def ts_literal(v, indent=2):
 
 def write_ts():
     payload = {"shared": S, "en": COPY["en"], "fr": COPY["fr"], "uk": COPY["uk"],
-               "ru": COPY["ru"]}
+               "ru": COPY["ru"], "de": COPY["de"]}
     src = (
         "// GENERATED — do not edit by hand.\n"
         "// Source of truth: design/cv/copy.json · regenerate with `python3 design/cv/gen.py`.\n"
         "//\n"
         "// The CV is structured content, not editable site copy, so it lives in the repo\n"
         "// rather than in Notion — no fetch, no empty-default trap (see AGENTS.md).\n\n"
-        "export type CvLocale = \"en\" | \"uk\" | \"fr\" | \"ru\";\n\n"
+        "export type CvLocale = \"en\" | \"uk\" | \"fr\" | \"ru\" | \"de\";\n\n"
         "export const cvData = " + ts_literal(payload, 0) + " as const;\n\n"
         "export const cvShared = cvData.shared;\n\n"
         "export function getCv(locale: CvLocale) {\n"

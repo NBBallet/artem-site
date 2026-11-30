@@ -38,3 +38,19 @@ export const DRAFT_PROGRAMMER =
 export const DRAFT_FIREBIRD =
   process.env.NEXT_PUBLIC_DRAFT_FIREBIRD === "1" ||
   process.env.NEXT_PUBLIC_SITE_ENV === "preview";
+
+/**
+ * Німецька версія сторінки MOZART25 (`/de/works/mozart25`, 30.11.2026).
+ * MOZART25 — чернетка: німецька сторінка не виходить, поки Артем не прочитав
+ * DE-текст (три проходи §7-БІС). Семантика та сама, що в DRAFT_FIREBIRD:
+ * `true` = чернетку показано. У продакшені константа false, тож
+ * /de/works/mozart25 перенаправляє на /en/works/mozart25 і не потрапляє
+ * ні в sitemap, ні в hreflang. Відкривається:
+ *   - локально:  NEXT_PUBLIC_DRAFT_MOZART25_DE=1 npm run dev
+ *   - на preview-збірках Vercel (VERCEL_ENV=preview).
+ * Реліз — окремим словом Артема: прибрати цю константу й перевірку в
+ * src/lib/de-pages.ts.
+ */
+export const DRAFT_MOZART25_DE =
+  process.env.NEXT_PUBLIC_DRAFT_MOZART25_DE === "1" ||
+  process.env.NEXT_PUBLIC_SITE_ENV === "preview";

@@ -16,7 +16,8 @@
  * новий рядок у draftPaths() нижче.
  */
 import type { Metadata } from "next";
-import { locales, defaultLocale, type Locale } from "@/lib/i18n";
+import { defaultLocale, type Locale } from "@/lib/i18n";
+import { hasDePage } from "@/lib/de-pages";
 import { works, type Work } from "@/lib/works";
 import { DRAFT_PROGRAMMER, DRAFT_FIREBIRD } from "@/lib/drafts";
 
@@ -30,6 +31,7 @@ const OG_LOCALE: Record<Locale, string> = {
   en: "en_US",
   uk: "uk_UA",
   fr: "fr_FR",
+  de: "de_DE",
 };
 
 /** Абсолютна адреса: "/en/cv" → "https://hordieiev.art/en/cv". */
@@ -43,10 +45,19 @@ export function localePath(lang: Locale, path: string = ""): string {
   return `/${lang}${path}`;
 }
 
-/** canonical + hreflang для сторінки, що існує всіма мовами. */
+/**
+ * Індексовані мови сторінки (рішення Артема 30.11.2026): en, fr, і de — лише
+ * для 4 сторінок, що існують німецькою (src/lib/de-pages.ts). `uk` не
+ * індексується: noindex, поза sitemap і hreflang.
+ */
+export function indexableLocales(path: string = ""): Locale[] {
+  return hasDePage(path) ? ["en", "fr", "de"] : ["en", "fr"];
+}
+
+/** canonical + hreflang (взаємний, зі самопосиланням і x-default = en) для пар, що існують. */
 export function localeAlternates(lang: Locale, path: string = "") {
   const languages: Record<string, string> = {};
-  for (const l of locales) languages[l] = absoluteUrl(localePath(l, path));
+  for (const l of indexableLocales(path)) languages[l] = absoluteUrl(localePath(l, path));
   languages["x-default"] = absoluteUrl(localePath(defaultLocale, path));
   return { canonical: absoluteUrl(localePath(lang, path)), languages };
 }
@@ -121,7 +132,7 @@ export function buildMetadata({
       url,
       siteName: SITE_NAME,
       locale: OG_LOCALE[lang],
-      alternateLocale: locales.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
+      alternateLocale: indexableLocales(path).filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
       images,
       type,
     },
@@ -132,7 +143,8 @@ export function buildMetadata({
       images: images.map((i) => i.url),
     },
   };
-  if (noindex) {
+  /* uk — версія для правок Артема й адаптації до інших мов: не індексується. */
+  if (noindex || lang === "uk") {
     meta.robots = { index: false, follow: false };
   } else {
     meta.alternates = localeAlternates(lang, path);
@@ -160,6 +172,10 @@ const PERSON_TEXT: Record<Locale, { jobTitle: string; description: string }> = {
   uk: {
     jobTitle: "Хореограф",
     description: "Український хореограф, з 2026 року працює у Франції.",
+  },
+  de: {
+    jobTitle: "Choreograf",
+    description: "Ukrainischer Choreograf, seit 2026 in Frankreich ansässig.",
   },
   fr: {
     jobTitle: "Chorégraphe",
@@ -196,7 +212,7 @@ export function personJsonLd(lang: Locale) {
 export function workJsonLd(work: Work, lang: Locale) {
   const url = absoluteUrl(localePath(lang, `/works/${work.slug}`));
   const year = /^\d{4}$/.test(work.year) ? work.year : undefined;
-  const others = locales.filter((l) => l !== lang);
+  const others = indexableLocales(`/works/${work.slug}`).filter((l) => l !== lang);
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",

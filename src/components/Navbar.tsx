@@ -4,15 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type Locale } from "@/lib/i18n";
 import { DRAFT_PROGRAMMER } from "@/lib/drafts";
+import { hasDePage, stripLang } from "@/lib/de-pages";
 
 interface NavbarProps {
   lang: Locale;
   t: Record<string, string>;
 }
 
-const LANG_LABEL: Record<Locale, string> = { en: "EN", uk: "UA", fr: "FR" };
+const LANG_LABEL: Record<Locale, string> = { en: "EN", uk: "UA", fr: "FR", de: "DE" };
 /** Display order of the switcher (routing order lives in @/lib/i18n). */
-const LANG_ORDER: Locale[] = ["en", "fr", "uk"];
+const LANG_ORDER: Locale[] = ["en", "fr", "de", "uk"];
+/* uk — версія для правок Артема, не індексується (30.11.2026): відвідувачам її
+   не пропонуємо; перемикач показує UA лише на preview і локально (та коли ти вже на /uk). */
+const SHOW_UK =
+  process.env.NEXT_PUBLIC_SITE_ENV === "preview" || process.env.NODE_ENV === "development";
 
 export default function Navbar({ lang, t }: NavbarProps) {
   const pathname = usePathname();
@@ -46,7 +51,7 @@ export default function Navbar({ lang, t }: NavbarProps) {
             і сам маршрут віддає 404 (@/lib/drafts). Ховається на телефоні, як
             «Роботи» і «Про мене»: продюсер відкриває сайт із комп'ютера, а на
             375 px нав уже впритул (див. коментар нижче). */}
-        {DRAFT_PROGRAMMER && (
+        {DRAFT_PROGRAMMER && lang !== "de" && (
           <Link
             href={`/${lang}/programmer`}
             aria-current={onPro ? "page" : undefined}
@@ -80,7 +85,13 @@ export default function Navbar({ lang, t }: NavbarProps) {
           {t["nav.contact"]}
         </a>
         <div className="flex items-center gap-1 border border-brand-red/30 rounded overflow-hidden">
-          {LANG_ORDER.map((locale) => {
+          {LANG_ORDER.filter((locale) => {
+            if (locale === lang) return true;
+            if (locale === "uk") return SHOW_UK;
+            /* німецька є лише в 4 сторінок: на інших кнопки DE немає */
+            if (locale === "de") return hasDePage(stripLang(pathname));
+            return true;
+          }).map((locale) => {
             const isActive = locale === lang;
             const path = pathname.replace(`/${lang}`, `/${locale}`);
             return isActive ? (

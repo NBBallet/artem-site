@@ -9,7 +9,7 @@
  * Цін і назви компанії тут немає (CHORÉGRAPHE §7 п. 2, §8).
  */
 import type { Metadata } from "next";
-import type { Locale } from "@/lib/i18n";
+import type { TextLocale as Locale } from "@/lib/i18n";
 import { buildMetadata, workJsonLd, absoluteUrl } from "@/lib/seo";
 import { getWorkBySlug } from "@/lib/works";
 import copy from "../../../design/firebird/copy.json";

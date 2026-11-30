@@ -28,6 +28,11 @@ const META: Record<Locale, { title: string; description: string }> = {
     description:
       "Український хореограф, із травня 2026 у Франції. Українська академічна школа та техніка Complexions Дуайта Родена й Дезмонда Річардсона.",
   },
+  de: {
+    title: "Artem Hordieiev — Künstlerischer Lebenslauf",
+    description:
+      "Ukrainischer Choreograf, seit Mai 2026 in Frankreich ansässig. Die ukrainische akademische Schule trifft auf die Complexions-Technik von Dwight Rhoden und Desmond Richardson.",
+  },
   fr: {
     title: "Artem Hordieiev — CV artistique",
     description:

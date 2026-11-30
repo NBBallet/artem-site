@@ -21,6 +21,9 @@ export const CV_DOWNLOAD: Record<CvLocale, string> = {
   en: "/api/cv-download/Artem-Hordieiev-CV-EN.pdf",
   uk: "/api/cv-download/Artem-Hordieiev-CV-UK.pdf",
   ru: "/api/cv-download/Artem-Hordieiev-CV-RU.pdf",
+  // Німецького одного аркуша ще немає (30.11.2026): кнопка веде на англійський
+  // PDF і підписана «(EN)». Окремий DE-аркуш — після вичитки текстів.
+  de: "/api/cv-download/Artem-Hordieiev-CV-EN.pdf",
 };
 
 /**

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { hasLocale, locales, type Locale } from "@/lib/i18n";
+import { hasLocale, locales, textLocale, type TextLocale as Locale } from "@/lib/i18n";
 import { offers, proCopy, type Offer } from "@/lib/offers-data";
 import { DRAFT_PROGRAMMER } from "@/lib/drafts";
 
@@ -42,7 +42,7 @@ export async function generateMetadata({
      у payload. А відкритий локально — все одно без індексації. */
   if (!DRAFT_PROGRAMMER) return { robots: { index: false, follow: false } };
   return {
-    ...META[hasLocale(lang) ? lang : "fr"],
+    ...META[hasLocale(lang) ? textLocale(lang) : "fr"],
     robots: { index: false, follow: false },
   };
 }
@@ -62,7 +62,7 @@ export default async function ProgrammerPage({
   if (!hasLocale(lang)) notFound();
   /* Розділ не затверджений на канвасі — у продакшені його немає (@/lib/drafts). */
   if (!DRAFT_PROGRAMMER) notFound();
-  const locale = lang as Locale;
+  const locale = textLocale(lang);
   const c = proCopy[locale];
 
   return (

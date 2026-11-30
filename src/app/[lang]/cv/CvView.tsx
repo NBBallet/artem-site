@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pathLang } from "@/lib/de-pages";
 import type { CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { cvData, cvShared, type CvLocale } from "@/lib/cv-data";
@@ -203,7 +204,7 @@ export default function CvView({ locale }: { locale: CvLocale }) {
   // an award becomes a link card only where there is something to watch;
   // the others stay plain rows until their links exist (01.10.2026)
   const AWARD_LINK: Record<string, { slug: string; label: Record<CvLocale, string> }> = {
-    lviv: { slug: "adios", label: { fr: "Voir Adios", en: "Watch Adios", uk: "Дивитися Adios", ru: "Смотреть Adios" } },
+    lviv: { slug: "adios", label: { fr: "Voir Adios", en: "Watch Adios", uk: "Дивитися Adios", ru: "Смотреть Adios", de: "Adios ansehen" } },
   };
 
   const statusTone = (key: string, status: string): { color: string; soft: string } => {
@@ -212,9 +213,9 @@ export default function CvView({ locale }: { locale: CvLocale }) {
     // grey — decided 10.09.2026.
     if (key === "firebird") return { color: "var(--cv-navy)", soft: "var(--cv-navy-soft)" };
     const s = status.toLowerCase();
-    if (s.includes("develop") || s.includes("розроб") || s.includes("разраб") || s.includes("développ"))
+    if (s.includes("develop") || s.includes("entwickl") || s.includes("розроб") || s.includes("разраб") || s.includes("développ"))
       return { color: "var(--cv-meta)", soft: "var(--cv-line2)" };
-    if (s.includes("готов") || s.includes("prêt") || s.includes("prête") || s.includes("ready") || s.includes("finished"))
+    if (s.includes("готов") || s.includes("bereit") || s.includes("prêt") || s.includes("prête") || s.includes("ready") || s.includes("finished"))
       return { color: "var(--cv-gold)", soft: "var(--cv-gold-soft)" };
     if (
       s.includes("repertoire") || s.includes("репертуар") || s.includes("répertoire") ||
@@ -500,7 +501,7 @@ export default function CvView({ locale }: { locale: CvLocale }) {
             return (
               <Link
                 key={w.key}
-                href={`/${site}/works/${slug}`}
+                href={pathLang(site, `/works/${slug}`)}
                 className="cv-rep-row cv-keep grid grid-cols-1 lg:items-baseline gap-2 lg:gap-5 py-4"
                 style={{
                   borderBottom: "1px solid var(--cv-line)",
@@ -586,7 +587,7 @@ export default function CvView({ locale }: { locale: CvLocale }) {
                 return link ? (
                   <Link
                     key={a.key}
-                    href={`/${site}/works/${link.slug}`}
+                    href={pathLang(site, `/works/${link.slug}`)}
                     className="cv-award cv-award-link cv-keep"
                   >
                     {body}

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
-import { getDictionary, locales, type Locale } from "@/lib/i18n";
+import { notFound, redirect } from "next/navigation";
+import { getDictionary, hasLocale, locales, textLocale, type Locale } from "@/lib/i18n";
+import { buildMetadata } from "@/lib/seo";
+import { localizeSettings } from "@/lib/de-content";
+import { hasDePage, pathLang } from "@/lib/de-pages";
 import { works, getWorkBySlug, getWorks } from "@/lib/works";
 import { animaData } from "@/lib/anima-data";
 import { getAnimaCast, getAnimaScenes } from "@/lib/anima-notion";
@@ -32,8 +35,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, slug } = await params;
   if (slug === "firebird" && DRAFT_FIREBIRD && locales.includes(lang as Locale)) {
-    return firebirdMetadata(lang as Locale);
+    return firebirdMetadata(textLocale(lang as Locale));
   }
+  /* ICARE і MOZART25 існують німецькою: canonical + hreflang (en/fr/de) на самій сторінці.
+     Тексти en/fr/uk лишаються тими, що були (кореневі); німецькі — свої. */
+  if ((slug === "icare" || slug === "mozart25") && hasLocale(lang)) {
+    const w = getWorkBySlug(slug);
+    const de = lang === "de" && !!w;
+    return buildMetadata({
+      lang,
+      path: `/works/${slug}`,
+      title: de ? `${w.title.de} — Artem Hordieiev` : "Artem Hordieiev — Choreographer",
+      description: de ? w.description.de : "Ukrainian choreographer. Dance about who we truly are.",
+    });
+  }
+  /* uk — не індексується (рішення Артема 30.11.2026): noindex і на сторінках творів. */
+  if (lang === "uk") return { robots: { index: false, follow: false } };
   return {};
 }
 
@@ -301,7 +318,7 @@ async function AnimaPage({ work, locale, t }: { work: NonNullable<ReturnType<typ
           <div className="aspect-video rounded-lg overflow-hidden bg-[#111]">
             <iframe
               src={`https://www.youtube.com/embed/${d.videos.showreel.id}`}
-              title={d.videos.showreel.title[locale]}
+              title={d.videos.showreel.title[textLocale(locale)]}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="w-full h-full"
@@ -322,7 +339,7 @@ async function AnimaPage({ work, locale, t }: { work: NonNullable<ReturnType<typ
             <div className="aspect-video rounded-lg overflow-hidden bg-[#111]">
               <iframe
                 src={`https://www.youtube.com/embed/${d.videos.premiere.id}`}
-                title={d.videos.premiere.title[locale]}
+                title={d.videos.premiere.title[textLocale(locale)]}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="w-full h-full"
@@ -340,7 +357,7 @@ async function AnimaPage({ work, locale, t }: { work: NonNullable<ReturnType<typ
             <div className="aspect-video rounded-lg overflow-hidden bg-[#111]">
               <iframe
                 src={`https://www.youtube.com/embed/${d.videos.rehearsal.id}`}
-                title={d.videos.rehearsal.title[locale]}
+                title={d.videos.rehearsal.title[textLocale(locale)]}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="w-full h-full"
@@ -685,7 +702,8 @@ async function IcarePage({
   const lang = locale;
   const uk = locale === "uk";
   const fr = locale === "fr";
-  const settings = await getSiteSettings();
+  const de = locale === "de";
+  const settings = localizeSettings(await getSiteSettings(), locale);
 
   // ICARE brand palette
   const ULTRA = "#1B45B5"; // Paris cerulean — Markevitch composed ICARE in Paris, 1932
@@ -810,17 +828,17 @@ async function IcarePage({
               {/* Spec chips */}
               <div className="flex flex-wrap gap-2 mb-10">
                 {([
-                  { en: "27 min",          uk: "27 хвилин",       fr: "27 min" },
-                  { en: "One act",         uk: "Одна дія",        fr: "Un acte" },
-                  { en: "Ensemble of Five",uk: "Ensemble of Five",fr: "Ensemble of Five" },
-                  { en: "Chamber music",   uk: "Камерна музика",  fr: "Musique de chambre" },
-                ] as { en: string; uk: string; fr: string }[]).map((chip) => (
+                  { en: "27 min",          uk: "27 хвилин",       fr: "27 min",             de: "27 Min." },
+                  { en: "One act",         uk: "Одна дія",        fr: "Un acte",            de: "Ein Akt" },
+                  { en: "Ensemble of Five",uk: "Ensemble of Five",fr: "Ensemble of Five",   de: "Ensemble of Five" },
+                  { en: "Chamber music",   uk: "Камерна музика",  fr: "Musique de chambre", de: "Kammermusik" },
+                ] as { en: string; uk: string; fr: string; de: string }[]).map((chip) => (
                   <span
                     key={chip.en}
                     className="text-[10px] tracking-[2px] uppercase px-3 py-1.5"
                     style={{ border: `1px solid ${ULTRA}55`, color: "#777" }}
                   >
-                    {fr ? chip.fr : uk ? chip.uk : chip.en}
+                    {de ? chip.de : fr ? chip.fr : uk ? chip.uk : chip.en}
                   </span>
                 ))}
               </div>
@@ -853,7 +871,7 @@ async function IcarePage({
       <section className="py-24 px-6 md:px-16 border-b border-[#1a1a1a]">
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-2 text-[11px] tracking-[5px] uppercase font-semibold" style={{ color: ULTRA }}>
-            {fr ? "La mission inaccomplie" : uk ? "Нездійснена місія" : "The Unfinished Mission"}
+            {de ? "Die unvollendete Mission" : fr ? "La mission inaccomplie" : uk ? "Нездійснена місія" : "The Unfinished Mission"}
           </div>
           <h2
             className="text-[clamp(28px,4vw,52px)] text-white mb-12 max-w-[720px]"
@@ -906,7 +924,7 @@ async function IcarePage({
       <section className="py-24 px-6 md:px-16 border-b border-[#1a1a1a]">
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-2 text-[11px] tracking-[5px] uppercase font-semibold" style={{ color: ULTRA }}>
-            {fr ? "Concept" : uk ? "Концепція" : "Concept"}
+            {de ? "Konzept" : fr ? "Concept" : uk ? "Концепція" : "Concept"}
           </div>
           <h2
             className="text-[clamp(28px,4vw,52px)] text-white mb-3"
@@ -954,7 +972,7 @@ async function IcarePage({
       <section className="py-24 px-6 md:px-16 border-b border-[#1a1a1a]">
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-2 text-[11px] tracking-[5px] uppercase font-semibold" style={{ color: ULTRA }}>
-            {fr ? "La partition" : uk ? "Партитура" : "The Score"}
+            {de ? "Die Partitur" : fr ? "La partition" : uk ? "Партитура" : "The Score"}
           </div>
           <h2
             className="text-[clamp(28px,4vw,52px)] text-white mb-4"
@@ -975,7 +993,9 @@ async function IcarePage({
                 <iframe
                   src={`https://www.youtube.com/embed/${scoreVideoId}`}
                   title={
-                    fr
+                    de
+                      ? "Ensemble of Five — Igor Markevitch, L'Envol d'Icare"
+                      : fr
                       ? "Ensemble of Five — Igor Markevitch, L'Envol d'Icare"
                       : uk
                       ? "Ensemble of Five — Ігор Маркевич, Політ Ікара"
@@ -997,7 +1017,7 @@ async function IcarePage({
                   className="text-[10px] tracking-[4px] uppercase mb-4"
                   style={{ color: `${ULTRA}80` }}
                 >
-                  {fr ? "Enregistrement à venir" : uk ? "Відео незабаром" : "Score recording forthcoming"}
+                  {de ? "Aufnahme in Vorbereitung" : fr ? "Enregistrement à venir" : uk ? "Відео незабаром" : "Score recording forthcoming"}
                 </p>
                 <p
                   className="text-[28px] text-white/10"
@@ -1018,7 +1038,7 @@ async function IcarePage({
       >
         <div className="max-w-[800px] mx-auto text-center">
           <div className="mb-6 text-[11px] tracking-[5px] uppercase font-semibold" style={{ color: ULTRA }}>
-            {fr ? "Diffusion" : uk ? "Бронювання" : "Booking"}
+            {de ? "Buchung" : fr ? "Diffusion" : uk ? "Бронювання" : "Booking"}
           </div>
           <h2
             className="text-[clamp(36px,5vw,68px)] text-white mb-6 leading-[1.0]"
@@ -1469,10 +1489,11 @@ async function GenericWorkPage({
   locale: Locale;
   t: Record<string, string>;
 }) {
-  const settings = await getSiteSettings();
+  const settings = localizeSettings(await getSiteSettings(), locale);
   const s = work.slug;
   const uk = locale === "uk";
   const fr = locale === "fr";
+  const de = locale === "de";
 
   // Returns Notion-overridden caption for a video at position `idx`, falling back to works.ts title
   const getVideoCaption = (idx: number): string => {
@@ -1669,7 +1690,7 @@ async function GenericWorkPage({
           <section className="py-24 px-6 md:px-16 border-b border-[#1a1a1a]" style={{ background: `${theme.bg}` }}>
             <div className="max-w-[800px] mx-auto text-center">
               <div className="mb-4 text-[11px] tracking-[5px] uppercase font-semibold" style={{ color: theme.accent }}>
-                {fr ? "Diffusion" : uk ? "Бронювання" : "Booking"}
+                {de ? "Buchung" : fr ? "Diffusion" : uk ? "Бронювання" : "Booking"}
               </div>
               <h2
                 className="text-[clamp(32px,5vw,60px)] text-brand-white mb-6 leading-[1.05]"
@@ -1720,7 +1741,8 @@ const WORK_ACCENTS: Record<string, string> = {
 
 /* ─── Work Footer: CTA strip only (prev/next nav removed) ─── */
 async function WorkFooter({ slug, locale }: { slug: string; locale: Locale }) {
-  const [allWorks, settings] = await Promise.all([getWorks(), getSiteSettings()]);
+  const [allWorks, rawSettings] = await Promise.all([getWorks(), getSiteSettings()]);
+  const settings = localizeSettings(rawSettings, locale);
 
   const currentIndex = allWorks.findIndex((w) => w.slug === slug);
   const nextWork =
@@ -1736,7 +1758,7 @@ async function WorkFooter({ slug, locale }: { slug: string; locale: Locale }) {
       ? (ctaWork.image ?? "")
       : "";
   const ctaHref = ctaWork
-    ? `/${locale}/works/${ctaWork.slug}`
+    ? pathLang(locale, `/works/${ctaWork.slug}`)
     : `/${locale}#works`;
 
   // Accent = current page's palette color (the strip belongs to THIS page)
@@ -1763,6 +1785,8 @@ export default async function WorkPage({
   params: Promise<{ lang: string; slug: string }>;
 }) {
   const { lang, slug } = await params;
+  /* Німецькою — лише ICARE і (за прапорцем) MOZART25; решта творів веде на EN. */
+  if (lang === "de" && !hasDePage(`/works/${slug}`)) redirect(pathLang("en", `/works/${slug}`));
   const locale = lang as Locale;
   const t = await getDictionary(locale);
 
@@ -1782,7 +1806,7 @@ export default async function WorkPage({
     if (DRAFT_FIREBIRD) {
       return (
         <>
-          <JsonLd data={firebirdJsonLd(locale)} />
+          <JsonLd data={firebirdJsonLd(textLocale(locale))} />
           <FirebirdLanding locale={locale} />
         </>
       );
