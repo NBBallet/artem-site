@@ -18,7 +18,7 @@
 import type { Metadata } from "next";
 import { locales, defaultLocale, type Locale } from "@/lib/i18n";
 import { works, type Work } from "@/lib/works";
-import { DRAFT_PROGRAMMER, DRAFT_FIREBIRD } from "@/lib/drafts";
+import { DRAFT_PROGRAMMER, DRAFT_FIREBIRD, DRAFT_DOSSIER } from "@/lib/drafts";
 
 /* www — бо hordieiev.art віддає 307 на https://www.hordieiev.art (Vercel):
    canonical, hreflang і sitemap мусять вести на адресу, що відповідає 200. */
@@ -64,6 +64,7 @@ export function draftPaths(): string[] {
   // Нова Жар-Птиця за прапорцем: поки не випущена, шляху немає в sitemap/llms.txt
   // (рішення Артема 18.11.2026), хоч на проді й стоїть стара сторінка.
   if (!DRAFT_FIREBIRD) hidden.push("/works/firebird");
+  if (!DRAFT_DOSSIER) hidden.push("/dossier");
   return hidden;
 }
 
