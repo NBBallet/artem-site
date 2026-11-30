@@ -8,15 +8,15 @@
     },
     "subtitle": {
       "en": "Full-length ballet in two acts",
-      "uk": "Повнометражний балет у двох діях",
+      "uk": "Повнометражний балет у двох актах",
       "fr": "Ballet en deux actes"
     },
     "year": "2018–2019",
     "music": "Antonio Vivaldi / Max Richter / J.S. Bach",
     "description": {
-      "en": "A civilisation of ants becomes a mirror of human society: its hierarchies, its fears and its eternal search for truth. Based on Bernard Werber's novel, this ballet weaves Vivaldi's The Four Seasons with Max Richter's recompositions to explore what happens when a small creature dares to question the order of things. It is a story about courage.",
-      "uk": "Цивілізація мурах стає дзеркалом людського суспільства, його ієрархій, страхів та вічного пошуку правди. За романом Бернара Вербера, цей балет поєднує «Пори року» Вівальді з рекомпозиціями Ріхтера, щоб дослідити, що відбувається, коли маленька істота наважується поставити під сумнів порядок речей. Це історія про сміливість.",
-      "fr": "Une civilisation de fourmis devient le miroir de la société humaine, de ses hiérarchies, de ses peurs et de sa quête éternelle de vérité. D'après le roman de Bernard Werber, ce ballet entrelace « Les Quatre Saisons » de Vivaldi aux recompositions de Richter pour explorer ce qui se produit lorsqu'une petite créature ose remettre en question l'ordre des choses. Une histoire de courage."
+      "en": "A civilisation of ants becomes a mirror of human society: its hierarchies, its fears and its eternal search for truth. Based on Bernard Werber's novel, this ballet weaves Vivaldi's The Four Seasons with Max Richter's recompositions to explore what happens when a small creature dares to question the order of things.",
+      "uk": "Цивілізація мурах стає дзеркалом людського суспільства, його ієрархій, страхів та вічного пошуку правди. За романом Бернара Вербера, цей балет поєднує «Пори року» Вівальді з рекомпозиціями Ріхтера, щоб дослідити, що відбувається, коли маленька істота наважується поставити під сумнів порядок речей.",
+      "fr": "Une civilisation de fourmis devient le miroir de la société humaine, de ses hiérarchies, de ses peurs et de sa quête éternelle de vérité. D'après le roman de Bernard Werber, ce ballet entrelace « Les Quatre Saisons » de Vivaldi aux recompositions de Richter pour explorer ce qui se produit lorsqu'une petite créature ose remettre en question l'ordre des choses."
     },
     "image": "https://res.cloudinary.com/dklfgqi9f/image/upload/v1776325749/48052964_304053393551899_7294468714886332416_n_ubqtfy.jpg",
     "videos": [
@@ -64,9 +64,9 @@
       "fr": "Mozart 25"
     },
     "subtitle": {
-      "en": "Two-act ballet",
-      "uk": "Двоактний балет",
-      "fr": "Ballet en deux actes"
+      "en": "One-act ballet",
+      "uk": "Одноактний балет",
+      "fr": "Ballet en un acte"
     },
     "year": "2019",
     "music": "Wolfgang Amadeus Mozart / Symphony No. 25",
@@ -245,8 +245,8 @@
       "fr": "L'Oiseau de feu"
     },
     "subtitle": {
-      "en": "Original Stage Concept",
-      "uk": "Авторська сценічна концепція",
+      "en": "Original Staging Concept",
+      "uk": "Авторська постановочна концепція",
       "fr": "Conception scénique originale"
     },
     "year": "2026",
