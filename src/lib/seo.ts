@@ -149,6 +149,8 @@ export const SAME_AS = [
   "https://www.instagram.com/artem_hordieiev",
   "https://www.threads.com/@artem_hordieiev",
   "https://www.facebook.com/hordieiev.art",
+  "https://www.facebook.com/ArtemGordeevNB",
+  // TODO: LinkedIn і YouTube — додати URL профілів, коли Артем їх надасть (ядро А, 30.11.2026).
 ];
 
 const PERSON_TEXT: Record<Locale, { jobTitle: string; description: string }> = {
@@ -175,7 +177,13 @@ export function personJsonLd(lang: Locale) {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Artem Hordieiev",
-    alternateName: ["Артем Гордєєв", "Artem Hordieyev"],
+    // Hordiyenko — інша людина (футболіст), НЕ вписувати (рішення Артема 30.11.2026).
+    alternateName: [
+      "Artem Gordeev",
+      "Artem Gordeyev",
+      "Артем Гордєєв",
+      "Артём Гордеев",
+    ],
     jobTitle: t.jobTitle,
     description: t.description,
     url: absoluteUrl(localePath(lang)),

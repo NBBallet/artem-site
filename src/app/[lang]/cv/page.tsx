@@ -4,6 +4,7 @@ import { hasLocale, locales, type Locale } from "@/lib/i18n";
 import CvView from "./CvView";
 import { buildMetadata, personJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import WhoIs from "@/components/WhoIs";
 
 /* The CV is repo-local structured content (src/lib/cv-data.ts, generated from
    design/cv/copy.json) — no Notion fetch, so nothing here can blank out on a
@@ -52,6 +53,7 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
   return (
     <>
       <JsonLd data={personJsonLd(lang as Locale)} />
+      <WhoIs lang={lang as Locale} />
       <CvView locale={lang as Locale} />
     </>
   );

@@ -8,6 +8,7 @@ import { CV_DOWNLOAD } from "@/lib/cv-files";
 import Tryzub from "@/components/Tryzub";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
+import WhoIs from "@/components/WhoIs";
 import { hasLocale } from "@/lib/i18n";
 import { buildMetadata, personJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -262,6 +263,8 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      <WhoIs lang={locale} />
 
       {/* ===== CV / RÉSUMÉ CTA =====
            Editable in Notion Site Settings → keys: cv_cta_*, cv_url */}
