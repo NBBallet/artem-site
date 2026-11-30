@@ -1216,13 +1216,13 @@ export const cvData = {
     "base": "",
     "claim": "Ein makelloser Weg würde Ihnen nichts sagen.\nMeiner war eine Achterbahn. Genau dort wurden Handwerk und Stil geschmiedet.",
     "downloadBtn": "PDF herunterladen (EN)",
-    "onePagerBtn": "Einseiter-CV · PDF (EN)",
+    "onePagerBtn": "CV auf einer Seite · PDF (EN)",
     "backBtn": "Zurück zur Website",
     "printedFrom": "Portfolio, Videos und Produktionsunterlagen:",
     "headStats": [
       {
-        "label": "Nationalität",
-        "value": "Ukrainisch"
+        "label": "Staatsangehörigkeit",
+        "value": "ukrainisch"
       },
       {
         "label": "Wohnsitz",
@@ -1236,7 +1236,7 @@ export const cvData = {
     "s01": {
       "label": "POSITION",
       "title": "Zwei Schulen, eine Richtung",
-      "body": "Geformt hat mich die ukrainische Schule des Schaffens: Struktur, Narration, große Besetzungen, die Disziplin großer Projekte und Produktionen. Neben der Arbeit nahm ich täglich Unterricht nach der Waganowa-Methode. Den Rest lernte ich von meinen New Yorker Kollegen: vier Jahre täglicher Unterricht in der Technik von Complexions und Balanchine bei den Lehrern der Kompanie von Dwight Rhoden und Desmond Richardson sowie eine Rolle in „The Great Gatsby“ in der Choreografie von Rhoden. Meine Bewegungssprache liegt am Treffpunkt dieser beiden Schulen, und genau diese Linie bringe ich auf die französische Bühne: europäische Tiefe mit amerikanischem Motor.\nSeit Mai 2026 lebe ich in Frankreich und tue nur eines — Ballett."
+      "body": "Geformt hat mich die ukrainische Schule des Schaffens: Struktur, Narration, große Besetzungen, die Disziplin großer Projekte und Produktionen. Neben der Arbeit trainierte ich täglich nach der Waganowa-Methode. Den Rest lernte ich von meinen New Yorker Kollegen: vier Jahre tägliches Training in der Technik von Complexions und Balanchine bei den Lehrern der Kompanie von Dwight Rhoden und Desmond Richardson sowie eine Rolle in „The Great Gatsby“ in der Choreografie von Rhoden. Meine Bewegungssprache liegt am Treffpunkt dieser beiden Schulen, und genau diese Linie bringe ich auf die französische Bühne: europäische Tiefe mit amerikanischem Motor.\nSeit Mai 2026 lebe ich in Frankreich und tue nur eines — Ballett."
     },
     "s02": {
       "label": "WERDEGANG",
@@ -1258,11 +1258,11 @@ export const cvData = {
         },
         "anima": {
           "title": "ANIMA",
-          "meta": "Premiere am 12. April, Oper Kyjiw. Abschlussarbeit, entstanden aus der Forschung im Senegal und in der Ukraine."
+          "meta": "Premiere am 12. April, Oper Kyjiw. Abschlussproduktion, entstanden aus der Forschung im Senegal und in der Ukraine."
         },
         "gatsby": {
           "title": "COMPLEXIONS · THE GREAT GATSBY",
-          "meta": "Vier Jahre täglicher Unterricht in der Technik von Complexions und Alvin Ailey. Tänzer in der Produktion von Dwight Rhoden: Kyjiw 2014, danach Berlin, Frankfurt, Hamburg, Genf und Paris — Folies Bergère, Oktober 2017."
+          "meta": "Vier Jahre tägliches Training in der Technik von Complexions und Alvin Ailey. Tänzer in der Produktion von Dwight Rhoden: Kyjiw 2014, danach Berlin, Frankfurt, Hamburg, Genf und Paris — Folies Bergère, Oktober 2017."
         },
         "tour": {
           "title": "VORPRODUKTION DER INTERNATIONALEN TOURNEE",
@@ -1282,7 +1282,7 @@ export const cvData = {
         },
         "france": {
           "title": "FRANKREICH",
-          "meta": "Uraufführung des Balletts ICARE geplant für die Spielzeit 2027–2028."
+          "meta": "Uraufführung des Balletts ICARE geplant für die Spielzeit 2027/28."
         }
       }
     },
@@ -1291,8 +1291,8 @@ export const cvData = {
       "title": "Rhoden · Richardson · Complexions",
       "leftLabel": "DIE IN DER UKRAINE GELEGTEN GRUNDLAGEN",
       "left": [
-        "Die klassische Schule — Waganowa, 2007–2012, täglicher Unterricht bei Ihor Taranuschtschenko, einem Schüler von Boris Bregwadse; danach die Klasse der Ersten Solisten an der Nationaloper bei Serhii Bondur.",
-        "Ballettregie — Karpenko-Kary, 2011–2015. Originallibretti und Inszenierungskonzepte sowie eine Plattform für choreografische Forschung in Bühnen-, Film- und Fernsehformaten.",
+        "Die klassische Schule — Waganowa, 2007–2012, täglicher Unterricht bei Ihor Taranushchenko, einem Schüler von Boris Bregvadze; danach die Klasse der Ersten Solisten an der Nationaloper bei Serhii Bondur.",
+        "Ballettinszenierung — Karpenko-Kary, 2011–2015. Originallibretti und Inszenierungskonzepte sowie eine Plattform für choreografische Forschung in Bühnen-, Film- und Fernsehformaten.",
         "Dimension — Staatszeremonien und Arenen: bis zu 10.000 Zuschauer, 282 Athleten aus 30 Ländern, Delegierte aus über 70 Staaten."
       ],
       "rightLabel": "WAS DIE AMERIKANISCHE SCHULE GAB",
@@ -1309,11 +1309,11 @@ export const cvData = {
       "europeBody": "Tänzer in den Tourneeproduktionen von Denis Matvienko — einem Weltstar des Balletts und dem einzigen Tänzer der Welt mit vier Grand Prix internationaler Ballettwettbewerbe: Radio & Juliet (Musik von Radiohead), Quatro (nominiert für die Goldene Maske, 2010), Stabat Mater (Pergolesi). Tourneen durch die Ukraine und Europa, 2014–2018: Deutschland, Schweiz, Frankreich, Belgien, Großbritannien, Kroatien, Slowakei, Slowenien."
     },
     "s04": {
-      "label": "EINE BIOGRAFIE, OHNE VERSTECKTE NARBEN",
+      "label": "EINE BIOGRAFIE, KEINE NARBEN VERSTECKT",
       "title": "2013–2022: was aufgebaut wurde",
       "paras": [
-        "Seit 2013 bauen die Produzentin Tetiana Hordieieva und ich unsere eigene Kompanie auf. In der Ukraine gab es keine staatliche Förderung, damit ein Choreograf hauptberuflich arbeiten kann; also verdienten wir das Geld dort, wo es auf dem postsowjetischen Markt war: große Fernsehproduktionen und Staatsveranstaltungen, mit den größten Produzenten von Unterhaltungs-Talentshows, darunter StarLightMedia. Parallel habe ich die Praxis nie losgelassen — täglicher Ballettunterricht, Körper-, Meditations- und Tanzpraxis, Gaga-Technik, in Kyjiw und im Senegal.",
-        "Aus diesem Prozess ging die Produktion ANIMA hervor — uraufgeführt an der Oper Kyjiw, meine Abschlussarbeit. Bis 2019 hatten wir ein großes Team zusammengestellt: In Kyjiw war die Vorproduktion der internationalen Tournee von MOZART 25 und THE ANTS abgeschlossen. Premiere und Tournee standen bereit.",
+        "Seit 2013 bauen die Produzentin Tetiana Hordieieva und ich unsere eigene Kompanie auf. In der Ukraine gab es keine staatliche Förderung, die es einem Choreografen ermöglicht hätte, hauptberuflich zu arbeiten; also verdienten wir das Geld dort, wo es auf dem postsowjetischen Markt war: große Fernsehproduktionen und Staatsveranstaltungen, mit den größten Produzenten von Unterhaltungs-Talentshows, darunter StarLightMedia. Parallel habe ich die Praxis nie aufgegeben — täglicher Ballettunterricht, Körper-, Meditations- und Tanzpraxis, Gaga-Technik, in Kyjiw und im Senegal.",
+        "Aus diesem Prozess ging die Produktion ANIMA hervor — uraufgeführt an der Oper Kyjiw, meine Abschlussproduktion. Bis 2019 hatten wir ein großes Team zusammengestellt: In Kyjiw war die Vorproduktion der internationalen Tournee von MOZART 25 und THE ANTS abgeschlossen. Premiere und Tournee standen bereit.",
         "Das Projekt wurde zweimal verschoben. Zuerst die Pandemie. Dann russlands Großinvasion. Tetiana, der Rest des Teams — fünf bis acht Tänzer — und ich landeten in Zentralasien und arbeiteten dort von 2022 bis 2026. Im Mai 2026 zogen wir nach Frankreich, um uns ganz der Ballett- und Theaterproduktion zu widmen."
       ]
     },
@@ -1323,7 +1323,7 @@ export const cvData = {
         {
           "n": "",
           "title": "Die Vertikale",
-          "body": "Neunzehn Jahre in der härtesten Vertikale, die es gibt: Live-Übertragung, Staatszeremonien, Arenen mit zehntausend Plätzen und mehr, und zig Millionen vor den Fernsehschirmen."
+          "body": "Neunzehn Jahre in der härtesten Vertikale, die es gibt: Live-Übertragung, Staatszeremonien, Arenen mit zehntausend Plätzen und mehr, und Dutzende Millionen vor den Fernsehschirmen."
         },
         {
           "n": "",
@@ -1338,7 +1338,7 @@ export const cvData = {
         {
           "n": "",
           "title": "Zusammen",
-          "body": "Das Projekt ICARE vereint beide Strategien an einem Abend: Teil eins ist eine feste, komponierte Struktur. Teil zwei entsteht aus der Stadt, ihren Menschen und ihrem künstlerischen Milieu. Auf dem fertigen Konzept des Balletts entwickeln wir genau das, was in Ihrer Stadt entstehen will."
+          "body": "Das Projekt ICARE vereint beide Strategien an einem Abend: Teil eins ist eine feste, komponierte Struktur. Teil zwei entsteht aus der Stadt, ihren Menschen und ihrem künstlerischen Milieu. Auf Grundlage des fertigen Konzepts des Balletts entwickeln wir genau das, was in Ihrer Stadt entstehen will."
         }
       ]
     },
@@ -1346,7 +1346,7 @@ export const cvData = {
       "label": "VORGESCHLAGENES REPERTOIRE",
       "title": "Sieben Werke, durch die Vorproduktion geführt",
       "colWork": "Werk",
-      "colYear": "ENTSTEHUNG",
+      "colYear": "BEGINN",
       "colFormat": "Format",
       "colMusic": "Musik",
       "colStatus": "Status",
@@ -1378,7 +1378,7 @@ export const cvData = {
         "anima": {
           "title": "ANIMA",
           "music": "L'Orchestre de Contrebasses, Marseille",
-          "format": "Einakter · Abschlussarbeit",
+          "format": "Einakter · Abschlussproduktion",
           "status": "Tourneebereit"
         },
         "adios": {
@@ -1394,8 +1394,8 @@ export const cvData = {
           "status": "In Entwicklung"
         }
       },
-      "icareNote": "ICARE\nIgor Markevitch schrieb L'Envol d'Icare 1932 für Serge Lifar. Lifar lehnte ab: Er konnte seinen eigenen Rhythmus nicht mit der Partitur in Einklang bringen und inszenierte 1935 seinen eigenen Icare ganz ohne Musik — zu Rhythmen, die er selbst festlegte, das Schlagwerk wurde erst nach Abschluss der Choreografie hinzugefügt. Markevitchs Partitur wurde nie inszeniert. Markevitch und Lifar wurden beide in Kyjiw geboren. Die Originalfassung des Komponisten ist für zwei Klaviere und drei Schlagzeuger: sieben Sätze, 27 Minuten. Bartók hörte sie; es heißt, sie habe seine Sonate für zwei Klaviere und Schlagzeug geprägt.",
-      "tourNote": "MOZART 25 und THE ANTS durchliefen die Vorproduktion — Kyjiw, 2019. Premiere und Tournee wurden von der Pandemie und dann von russlands Großinvasion aufgeschoben. Die Werke sind bereit geblieben.",
+      "icareNote": "ICARE\nIgor Markevitch schrieb L'Envol d'Icare 1932 für Serge Lifar. Lifar lehnte ab: Er konnte seinen eigenen Rhythmus nicht mit der Partitur in Einklang bringen und inszenierte 1935 seinen eigenen Icare ganz ohne Musik — zu Rhythmen, die er selbst festlegte; das Schlagwerk wurde erst nach Abschluss der Choreografie hinzugefügt. Markevitchs Partitur wurde nie inszeniert. Markevitch und Lifar wurden beide in Kyjiw geboren. Die Originalfassung des Komponisten ist für zwei Klaviere und drei Schlagzeuger: sieben Sätze, 27 Minuten. Bartók hörte sie; es heißt, sie habe seine Sonate für zwei Klaviere und Schlagzeug geprägt.",
+      "tourNote": "MOZART 25 und THE ANTS durchliefen die Vorproduktion — Kyjiw, 2019. Premiere und Tournee wurden von der Pandemie und dann von russlands Großinvasion aufgeschoben. Die Werke stehen weiterhin bereit.",
       "worksBtn": "Die Projekte auf der Website ansehen →"
     },
     "s07": {
@@ -1403,24 +1403,24 @@ export const cvData = {
       "collabsTitle": "Ausgewählte Zusammenarbeiten",
       "awardsTitle": "Auszeichnungen",
       "collabs": {
-        "matv": "Gast-Solist, Pariser Oper und Scala — künstlerischer Leiter von Gatsby, tägliche Arbeit 2014–2018",
+        "matv": "Erster Solist als Gast, Pariser Oper und Scala — künstlerischer Leiter von „Gatsby“, tägliche Arbeit 2014–2018",
         "afan": "Produzent, zwei Grammy Awards — Regie und Choreografie für eine Fernsehproduktion",
         "ddb": "Jazz-Legende, drei Grammy Awards und ein Tony — Choreografie und Konzept für eine Gala in Kyjiw",
         "meladze": "Komponist und Produzent — Choreografie und Regie für großangelegte Live+TV-Projekte",
-        "tv": "Fernsehen — Haupt-Choreograf und Regisseur der Shows"
+        "tv": "Fernsehen — Chefchoreograf und Regisseur der Shows"
       },
       "awards": {
         "lviv": "1. Platz — Internationaler Choreografenwettbewerb, Nationaloper Lwiw, 17. Juli 2015",
-        "sytycd": "Top 8 der Saison — So You Think You Can Dance, Ukraine",
-        "cup": "Bronze beim Weltcup im Tanzsport, Latein-Programm · Meister des Sports der Ukraine"
+        "sytycd": "Top 8 der Staffel — So You Think You Can Dance, Ukraine",
+        "cup": "Bronze beim Weltcup im Tanzsport, Lateinprogramm · Meister des Sports der Ukraine"
       }
     },
     "s08": {
       "label": "PROFIL",
       "education": "Ausbildung",
-      "educationValue": "Karpenko-Kary-Nationaluniversität für Theater, Film und Fernsehen, Kyjiw, 2011–2015 — Bachelor in Theaterkunst",
+      "educationValue": "Karpenko-Kary-Nationaluniversität für Theater, Film und Fernsehen, Kyjiw, 2011–2015 — Bachelor of Arts, Theaterkunst",
       "specialty": "Fachgebiet",
-      "specialtyValue": "Ballettregie · Choreografie",
+      "specialtyValue": "Ballettinszenierung · Choreografie",
       "productions": "Produktionen",
       "countries": "Tourneen",
       "countriesValue": "14+ Länder",
@@ -1437,7 +1437,7 @@ export const cvData = {
         },
         {
           "name": "Englisch",
-          "level": "Gesprächssicher"
+          "level": "Gute Gesprächskenntnisse"
         },
         {
           "name": "Französisch",
@@ -1446,9 +1446,9 @@ export const cvData = {
       ],
       "schoolLabel": "Schule",
       "school": [
-        "Waganowa — Ihor Taranuschtschenko, ein Schüler von Boris Bregwadse. Kyjiw, 2007–2012",
+        "Waganowa — Ihor Taranushchenko, ein Schüler von Boris Bregvadze. Kyjiw, 2007–2012",
         "Klasse der Ersten Solisten an der Nationaloper der Ukraine — Serhii Bondur",
-        "Täglicher Unterricht bei Denis Matvienko — 2014–2018",
+        "Tägliches Training bei Denis Matvienko — 2014–2018",
         "Complexions · Alvin Ailey · Balanchine — Lehrer des Complexions Contemporary Ballet, 2014–2018",
         "Italienische und französische Schule — Kostiantyn Zubach, 2018–2021",
         "Gaga — Erez Zohar und Liliia Burdynska, Tänzer von Batsheva, 2012",
@@ -1464,7 +1464,7 @@ export const cvData = {
         "Einen exklusiven Partner für die Uraufführung von ICARE.",
         "Koproduktion von THE ANTS — abendfüllend, zwei Akte.",
         "Einen Auftrag als Gastchoreograf, für eine Kompanie oder ein Opernhaus.",
-        "Den Aufbau einer Repertoirelinie oder einer Kompanie von Grund auf.",
+        "Den Aufbau eines Repertoires oder einer Kompanie von Grund auf.",
         "Eine Residenz oder ein Labor, in dem die Feld-Methode erweitert und erprobt werden kann."
       ],
       "contactLabel": "KONTAKT",
