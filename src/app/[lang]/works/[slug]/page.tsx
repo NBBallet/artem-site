@@ -531,10 +531,10 @@ async function AnimaPage({ work, locale, t }: { work: NonNullable<ReturnType<typ
             href="https://wa.me/33743791841"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-5 px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
+            className="group inline-flex max-w-full items-center gap-3 sm:gap-5 px-6 sm:px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
             style={{ backgroundColor: ANIMA_ACCENT, fontFamily: "NAMU-1400, serif" }}
           >
-            <span className="text-[13px] tracking-[4px] uppercase font-semibold whitespace-nowrap">
+            <span className="text-[13px] tracking-[4px] uppercase font-semibold sm:whitespace-nowrap break-words hyphens-auto">
               {locale === "fr"
                 ? (settings.animaCtaBtnFr || "Contacter le chorégraphe")
                 : locale === "uk"
@@ -1053,10 +1053,10 @@ async function IcarePage({
             href="https://wa.me/33743791841"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-5 px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
+            className="group inline-flex max-w-full items-center gap-3 sm:gap-5 px-6 sm:px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
             style={{ backgroundColor: ULTRA, fontFamily: "NAMU-1400, serif" }}
           >
-            <span className="text-[13px] tracking-[4px] uppercase font-semibold whitespace-nowrap">
+            <span className="text-[13px] tracking-[4px] uppercase font-semibold sm:whitespace-nowrap break-words hyphens-auto">
               {fr ? settings.icareCtaBtnFr : uk ? settings.icareCtaBtnUk : settings.icareCtaBtnEn}
             </span>
             <svg
@@ -1263,9 +1263,9 @@ async function MercyPage({
             {fr ? settings.mercyCtaTextFr : uk ? settings.mercyCtaTextUk : settings.mercyCtaTextEn}
           </p>
           <a href="https://wa.me/33743791841" target="_blank" rel="noopener noreferrer"
-            className="group inline-flex items-center gap-5 px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
+            className="group inline-flex max-w-full items-center gap-3 sm:gap-5 px-6 sm:px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
             style={{ backgroundColor: ROSE, fontFamily: "NAMU-1400, serif" }}>
-            <span className="text-[13px] tracking-[4px] uppercase font-semibold whitespace-nowrap">
+            <span className="text-[13px] tracking-[4px] uppercase font-semibold sm:whitespace-nowrap break-words hyphens-auto">
               {fr ? settings.mercyCtaBtnFr : uk ? settings.mercyCtaBtnUk : settings.mercyCtaBtnEn}
             </span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
@@ -1460,9 +1460,9 @@ async function HumansPage({
             {fr ? settings.humansCtaTextFr : uk ? settings.humansCtaTextUk : settings.humansCtaTextEn}
           </p>
           <a href="https://wa.me/33743791841" target="_blank" rel="noopener noreferrer"
-            className="group inline-flex items-center gap-5 px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
+            className="group inline-flex max-w-full items-center gap-3 sm:gap-5 px-6 sm:px-12 py-6 text-white transition-all duration-300 hover:brightness-110 mb-6"
             style={{ backgroundColor: VIOLET, fontFamily: "NAMU-1400, serif" }}>
-            <span className="text-[13px] tracking-[4px] uppercase font-semibold whitespace-nowrap">
+            <span className="text-[13px] tracking-[4px] uppercase font-semibold sm:whitespace-nowrap break-words hyphens-auto">
               {fr ? settings.humansCtaBtnFr : uk ? settings.humansCtaBtnUk : settings.humansCtaBtnEn}
             </span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
@@ -1705,10 +1705,10 @@ async function GenericWorkPage({
                 href="https://wa.me/33743791841"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-5 px-12 py-6 text-white transition-all duration-300 hover:brightness-110 rounded-sm"
+                className="group inline-flex max-w-full items-center gap-3 sm:gap-5 px-6 sm:px-12 py-6 text-white transition-all duration-300 hover:brightness-110 rounded-sm"
                 style={{ backgroundColor: theme.accent, fontFamily: "NAMU-1400, serif" }}
               >
-                <span className="text-[13px] tracking-[4px] uppercase font-semibold whitespace-nowrap">
+                <span className="text-[13px] tracking-[4px] uppercase font-semibold sm:whitespace-nowrap break-words hyphens-auto">
                   {fr ? p.btnFr : uk ? p.btnUk : p.btnEn}
                 </span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
