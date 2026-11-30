@@ -122,7 +122,7 @@ function matchEdit(m: { path: string; start: number; end: number }, newText: str
   };
 }
 
-interface Sibling { path: string; jsonPath: JsonPath; lang: Lang; value: string }
+interface Sibling { path: string; jsonPath: JsonPath; lang: Lang; value: string; newLeaf?: string }
 
 /** Whole-string siblings of a JSON leaf in the other languages (same rules as jsonSiblings). */
 function siblingLeaves(file: SourceFile, oldText: string, all: Map<string, SourceFile>): { whole: boolean; hitValues: string[]; siblings: Sibling[] } {
@@ -170,17 +170,17 @@ export async function planDeepL(input: {
   const byPath = new Map(sources.map((f) => [f.path, f]));
   const seen = new Set<string>();
   const siblings: Sibling[] = [];
-  let newLeaf = input.newText;
   for (const m of matches) {
     if (!m.path.endsWith(".json")) return null;
     const { hitValues, siblings: sib } = siblingLeaves(byPath.get(m.path)!, input.oldText, byPath);
     // Whole string or a fragment of one: DeepL re-translates the whole new leaf, so the
     // fragment must be found verbatim inside it.
     if (hitValues.length !== 1 || !hitValues[0].includes(input.oldText.trim())) return null;
-    newLeaf = hitValues[0].replace(input.oldText.trim(), () => input.newText.trim());
+    // Each sibling is translated from ITS OWN leaf (a fragment in one file, a whole string in another).
+    const newLeaf = hitValues[0].replace(input.oldText.trim(), () => input.newText.trim());
     for (const s of sib) {
       const k = `${s.path}:${s.jsonPath.join("/")}`;
-      if (!seen.has(k)) { seen.add(k); siblings.push(s); }
+      if (!seen.has(k)) { seen.add(k); siblings.push({ ...s, newLeaf }); }
     }
   }
   const others = LANGS.filter((l) => l !== input.lang);
@@ -188,14 +188,16 @@ export async function planDeepL(input: {
 
   const translated: Lang[] = [];
   const notes: string[] = [];
-  const cache = new Map<Lang, string>();
+  const cache = new Map<string, string>();
   for (const s of siblings) {
     if (s.lang === "fr" && input.frExceptions.some((x) => norm(x) === norm(s.value))) {
       notes.push("Французький рядок із винятків не змінено — переклади сам, якщо треба.");
       continue;
     }
-    let t = cache.get(s.lang);
-    if (t === undefined) { t = await deeplTranslate(newLeaf, input.lang, s.lang); cache.set(s.lang, t); }
+    const src = s.newLeaf ?? input.newText;
+    const ck = `${s.lang}\u0000${src}`;
+    let t = cache.get(ck);
+    if (t === undefined) { t = await deeplTranslate(src, input.lang, s.lang); cache.set(ck, t); }
     const raw = JSON.stringify(s.value).slice(1, -1);
     const content = input.files[s.path];
     const at = content.indexOf(raw);

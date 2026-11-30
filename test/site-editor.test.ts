@@ -125,11 +125,11 @@ test("deepl: request shape (formal FR, html tags, glossary) and planner edits", 
     calls.push({ url: u, body });
     if (u.endsWith("/v2/glossaries") && (!init || !init.method || init.method === "GET")) return new Response(JSON.stringify({ glossaries: [] }));
     if (u.endsWith("/v2/glossaries")) return new Response(JSON.stringify({ glossary_id: "gid" }));
-    return new Response(JSON.stringify({ translations: [{ text: `<span translate="no">ICARE</span> — ${body?.target_lang}` }] }));
+    return new Response(JSON.stringify({ translations: [{ text: `${(body?.text as string[])[0]}|${body?.target_lang}` }] }));
   }) as typeof fetch;
   try {
     const out = await deeplTranslate("ICARE — новий", "uk", "fr", "k:fx");
-    assert.equal(out, "ICARE — FR");
+    assert.equal(out, "ICARE — новий|FR");
     const t = calls.find((c) => c.url.endsWith("/v2/translate"))!;
     assert.match(t.url, /api-free/);
     assert.equal(t.body?.formality, "prefer_more");
@@ -147,8 +147,8 @@ test("deepl: request shape (formal FR, html tags, glossary) and planner edits", 
     assert.equal(r.rejected.length, 0);
     const d = JSON.parse(r.files["src/content/works.json"])[0].title;
     assert.equal(d.uk, "Нове");
-    assert.equal(d.fr, "ICARE — FR");
-    assert.equal(d.en, "ICARE — EN-GB");
+    assert.equal(d.fr, "Нове|FR");
+    assert.equal(d.en, "Нове|EN-GB");
     // fr exception stays
     const p2 = await planDeepL({ lang: "uk", oldText: "Старе", newText: "Нове", files, frExceptions: ["Ancien"] });
     assert.deepEqual(p2?.translated, ["en"]);
@@ -156,6 +156,22 @@ test("deepl: request shape (formal FR, html tags, glossary) and planner edits", 
     const p3 = await planDeepL({ lang: "uk", oldText: "Стар", newText: "Нов", files, frExceptions: [] });
     assert.ok(p3);
     assert.equal(JSON.parse(applyEdits(files, p3.edits).files["src/content/works.json"])[0].title.uk, "Нове");
+    // same text whole in works.json, fragment of a longer string in copy.json: each sibling
+    // is translated from its own full leaf (no fragment-only replacement of a longer string)
+    const f2 = {
+      "src/content/works.json": JSON.stringify([{ s: { uk: "Авторська постановочна концепція", en: "Original staging concept", fr: "Conception scénique originale" } }], null, 2),
+      "design/cv/copy.json": JSON.stringify({ x: { uk: "Повнометражний балет. Авторська постановочна концепція", en: "Full-length ballet · original staging concept", fr: "Ballet de grand format · conception scénique originale" } }, null, 2),
+    };
+    const p4 = await planDeepL({ lang: "uk", oldText: "Авторська постановочна концепція", newText: "Авторська сценічна концепція", files: f2, frExceptions: [] });
+    assert.ok(p4);
+    const r4 = applyEdits(f2, p4.edits);
+    assert.equal(r4.rejected.length, 0);
+    const cv = JSON.parse(r4.files["design/cv/copy.json"]).x;
+    assert.equal(cv.uk, "Повнометражний балет. Авторська сценічна концепція");
+    assert.equal(cv.en, "Повнометражний балет. Авторська сценічна концепція|EN-GB"); // the full new leaf, not the fragment
+    const w = JSON.parse(r4.files["src/content/works.json"])[0].s;
+    assert.equal(w.en, "Авторська сценічна концепція|EN-GB");
+    assert.equal(w.uk, "Авторська сценічна концепція");
     // fragment missing from leaf → null
     assert.equal(await planDeepL({ lang: "uk", oldText: "Стар", newText: "Нов", files: { "src/content/works.json": files["src/content/works.json"].replace("Старе", "Стар\u0435") }, frExceptions: [] }) !== undefined, true);
   } finally {
