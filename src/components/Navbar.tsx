@@ -27,7 +27,8 @@ export default function Navbar({ lang, t }: NavbarProps) {
         className="text-[12px] sm:text-sm tracking-[1px] sm:tracking-[4px] whitespace-nowrap shrink min-w-0 text-brand-grey hover:text-brand-red transition-colors"
         style={{ fontFamily: FONT.display }}
       >
-        ARTEM HORDIEIEV
+        <span className="sm:hidden">A. HORDIEIEV</span>
+        <span className="hidden sm:inline">ARTEM HORDIEIEV</span>
       </Link>
       <div className="flex items-center gap-2 sm:gap-4 shrink-0">
         {/* Один заклик — досьє (сторінка повернення /dossier, noindex). Решта
@@ -38,7 +39,8 @@ export default function Navbar({ lang, t }: NavbarProps) {
             aria-current={onDossier ? "page" : undefined}
             className="nb-btn nb-btn-sm text-[11px] tracking-[1px] sm:tracking-[2px] uppercase px-2.5 sm:px-3.5 py-1.5 rounded-sm whitespace-nowrap bg-brand-red text-brand-white hover:bg-brand-white hover:text-brand-red transition-colors"
           >
-            {lang === "fr" ? "Dossier" : "Request the dossier"}
+            <span className="sm:hidden">Dossier</span>
+            <span className="hidden sm:inline">{lang === "fr" ? "Demander le dossier" : "Request the dossier"}</span>
           </Link>
         )}
         <Link
