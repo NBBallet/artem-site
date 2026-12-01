@@ -29,7 +29,7 @@ export default function Navbar({ lang, t }: NavbarProps) {
       >
         ARTEM HORDIEIEV
       </Link>
-      <div className="flex items-center gap-3 sm:gap-6">
+      <div className="flex items-center gap-2 sm:gap-6 shrink-0">
         <a
           href={`/${lang}#works`}
           className="text-[11px] tracking-[2px] uppercase text-brand-grey hover:text-brand-red transition-colors hidden sm:block"
@@ -87,7 +87,7 @@ export default function Navbar({ lang, t }: NavbarProps) {
             return isActive ? (
               <span
                 key={locale}
-                className="text-[11px] tracking-[2px] uppercase text-brand-white bg-brand-red/30 px-3 py-1"
+                className="text-[11px] tracking-[1px] sm:tracking-[2px] uppercase text-brand-white bg-brand-red/30 px-2 sm:px-3 py-1"
               >
                 {LANG_LABEL[locale]}
               </span>
@@ -95,7 +95,7 @@ export default function Navbar({ lang, t }: NavbarProps) {
               <Link
                 key={locale}
                 href={path}
-                className="text-[11px] tracking-[2px] uppercase text-brand-red hover:text-brand-white transition-colors px-3 py-1"
+                className="text-[11px] tracking-[1px] sm:tracking-[2px] uppercase text-brand-red hover:text-brand-white transition-colors px-2 sm:px-3 py-1"
               >
                 {LANG_LABEL[locale]}
               </Link>

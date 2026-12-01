@@ -73,3 +73,15 @@ export const DRAFT_BRAND_NB2 =
 export const DRAFT_MOST =
   process.env.NEXT_PUBLIC_DRAFT_MOST === "1" ||
   process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "design/most-predela";
+
+/**
+ * Сторінка повернення для директора, куди веде посилання з листа
+ * (/[lang]/dossier, 30.11.2026): відео першим екраном, досьє, відповідь одним
+ * рядком. Чернетка: не в sitemap, не в llms.txt, noindex; на production
+ * маршрут віддає 404. Відкривається локально
+ * (NEXT_PUBLIC_DRAFT_DOSSIER=1 npm run dev) і на preview-збірках Vercel.
+ * Реліз — лише словом Артема: прибрати цю константу й перевірку в page.tsx.
+ */
+export const DRAFT_DOSSIER =
+  process.env.NEXT_PUBLIC_DRAFT_DOSSIER === "1" ||
+  process.env.NEXT_PUBLIC_SITE_ENV === "preview";
