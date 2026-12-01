@@ -43,7 +43,6 @@ export default async function MostHome({ params }: { params: Promise<{ lang: str
             {mostWorks.filter((w) => w.slug === "mozart25").map((w) => (
               <li key={w.slug}>
                 <Link href={`/${lang}/most/${w.slug}`}>
-                  <span className="code">{w.code}</span>
                   <span className="t">{w.title}</span>
                   <span className="m">{w.meta}</span>
                 </Link>

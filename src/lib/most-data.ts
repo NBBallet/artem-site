@@ -57,6 +57,24 @@ export const M25 = {
   wings: m25("v1776332557/IMG_3254_ysqk10"),
 };
 
+/** Факти MOZART25 — одне місце правки з канви; їх читають і /most, і /dossier. */
+export const M25_FACTS = {
+  en: {
+    form: "One-act ballet",
+    music: "Mozart, Symphony No. 25 in G minor, K. 183",
+    actOne: "Act One staged, 13 min",
+    fullForm: "full form about 25 min, 13–14 dancers, planned",
+  },
+  fr: {
+    form: "Ballet en un acte",
+    music: "Mozart, Symphonie n° 25 en sol mineur, K. 183",
+    actOne: "Acte I réglé, 13 min",
+    fullForm: "forme complète d’environ 25 min, 13–14 danseurs, en projet",
+  },
+} as const;
+const F = M25_FACTS.en;
+const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+
 const blank = (alt: string): MostPanel => ({ src: null, alt, caption: null });
 
 export const mostWorks: MostWork[] = [
@@ -64,8 +82,8 @@ export const mostWorks: MostWork[] = [
     slug: "mozart25",
     code: "S1",
     title: "Mozart 25",
-    meta: "One-act ballet · Mozart, Symphony No. 25 in G minor, K. 183",
-    stops: ["One-act ballet", "Act One staged · 13 min", "Full form about 25 min · 13–14 dancers (planned)"],
+    meta: `${F.form} · ${F.music}`,
+    stops: [F.form, F.actOne.replace(", ", " · "), cap(F.fullForm).replace(", ", " · ")],
     pala: { src: M25.flight, alt: "Mozart 25, a dancer in mid-air", caption: null },
     predella: [
       { src: M25.mass, alt: "Mozart 25, the company in motion", caption: null },
@@ -77,10 +95,10 @@ export const mostWorks: MostWork[] = [
       { src: M25.wings, alt: "Mozart 25, the wings", caption: null },
     ],
     facts: [
-      { label: "Form", value: "One-act ballet" },
-      { label: "Music", value: "Mozart, Symphony No. 25 in G minor, K. 183" },
-      { label: "Act One", value: "Staged, 13 min" },
-      { label: "Full form", value: "About 25 min, 13–14 dancers, planned" },
+      { label: "Form", value: F.form },
+      { label: "Music", value: F.music },
+      { label: "Act One", value: F.actOne.replace("Act One ", "") },
+      { label: "Full form", value: cap(F.fullForm.replace("full form ", "")) },
     ],
     watch: { label: "Watch the teaser", href: "https://www.youtube.com/watch?v=nEAiHrquJ74" },
     current: "/works/mozart25",

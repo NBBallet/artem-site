@@ -4,7 +4,7 @@
  * повна форма ≈25 хв, 13–14 танцівників у планах); описових текстів немає.
  * Службові рядки (кнопки, поля, вимір) затверджує Артем.
  */
-import { M25 } from "@/lib/most-data";
+import { M25, M25_FACTS } from "@/lib/most-data";
 export type DossierLang = "en" | "fr";
 
 export const DOSSIER_PDF: Record<"en" | "fr", string> = {
@@ -14,6 +14,8 @@ export const DOSSIER_PDF: Record<"en" | "fr", string> = {
 export const EMAIL = "art_om@me.com";
 export const VIDEO_ID = "nEAiHrquJ74";
 export const POSTER = M25.flight;
+
+const factsLine = (l: "en" | "fr") => Object.values(M25_FACTS[l]).join(" · ");
 
 export const COPY: Record<
   DossierLang,
@@ -46,7 +48,7 @@ export const COPY: Record<
     metaDesc: "MOZART25, one-act ballet to Mozart. Video, dossier and a one-line reply.",
     titleA: "MOZART25",
     titleB: "",
-    meta: "One-act ballet · Mozart, Symphony No. 25 in G minor, K. 183 · Act One staged, 13 min · full form about 25 min, 13–14 dancers, planned",
+    meta: factsLine("en"),
     nextWork: "Next work: L'Envol d'Icare (Markevitch, 1932)",
     videoCaption: "MOZART25 — Act One, teaser",
     play: "Play the video",
@@ -74,7 +76,7 @@ export const COPY: Record<
     metaDesc: "MOZART25, ballet en un acte sur Mozart. Vidéo, dossier et réponse en une ligne.",
     titleA: "MOZART25",
     titleB: "",
-    meta: "Ballet en un acte · Mozart, Symphonie n° 25 en sol mineur, K. 183 · Acte I monté, 13 min · forme complète d’environ 25 min, 13–14 danseurs, en projet",
+    meta: factsLine("fr"),
     nextWork: "Prochaine œuvre : L'Envol d'Icare (Markevitch, 1932)",
     videoCaption: "MOZART25 — Acte I, teaser",
     play: "Lancer la vidéo",

@@ -102,7 +102,7 @@
 .jump .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .jump .list a {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 1fr;
   align-items: baseline;
   gap: 12px;
   padding: 12px 0;
@@ -110,7 +110,7 @@
 }
 .jump .list .code { font-weight: 400; font-size: 15px; color: var(--m-slate); }
 .jump .list .t { font-family: "NAMU-1400", Georgia, serif; font-size: 30px; color: var(--m-black); line-height: 1.1; }
-.jump .list .m { grid-column: 2; font-size: 15px; font-weight: 400; color: var(--m-graphite); }
+.jump .list .m { font-size: 15px; font-weight: 400; color: var(--m-graphite); }
 .jump .list a:hover .t { color: var(--m-slate); }
 .jump .row { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 32px; }
 
