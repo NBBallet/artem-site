@@ -30,8 +30,6 @@ export default async function MostWorkPage({
   const { lang, slug } = await params;
   const work = mostWork(slug);
   if (!work) notFound();
-  const i = mostWorks.indexOf(work);
-  const next = mostWorks[(i + 1) % mostWorks.length];
   const altarId = "work";
 
   return (
@@ -52,16 +50,8 @@ export default async function MostWorkPage({
           ))}
         </dl>
         <div className="next">
-          {work.current && (
-            <Link className="pill quiet" href={`/${lang}${work.current}`}>
-              Current page of the work
-            </Link>
-          )}
-          <Link className="pill quiet" href={`/${lang}/most`}>
-            All works
-          </Link>
-          <Link className="pill" href={`/${lang}/most/${next.slug}`}>
-            Next: {next.title}
+          <Link className="pill" href={`/${lang}/dossier`}>
+            Request the dossier
           </Link>
         </div>
       </section>

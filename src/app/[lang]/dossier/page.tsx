@@ -55,24 +55,16 @@ export default async function DossierPage({ params }: { params: Promise<{ lang: 
               className="text-[#FBD9C9] leading-[1.05] text-[44px] md:text-[56px]"
               style={{ fontFamily: "NAMU-1400, serif" }}
             >
-              {c.titleA} {c.titleB}
+              {c.titleA}
             </h1>
             <p className="mt-2 text-[15px] text-[#F5A57C]">{c.meta}</p>
-            <p className="mt-5 text-[17px] font-light leading-relaxed">{c.lead}</p>
-            <p className="mt-3 text-[17px] font-light leading-relaxed">{c.p1}</p>
-            <p className="mt-4 text-[14px] text-[#B9B2AE]">{c.credit}</p>
-            {DOSSIER_PDF ? (
-              <a
-                href={DOSSIER_PDF}
-                className="mt-6 inline-block rounded-full px-6 py-3 text-[15px] font-medium bg-[#FBD9C9] text-[#1D1D1B]"
-              >
-                {c.dossier}
-              </a>
-            ) : (
-              <span className="mt-6 inline-block rounded-full px-6 py-3 text-[15px] font-medium border border-dashed border-[#FBD9C9] text-[#FBD9C9]">
-                {c.dossier} {c.dossierPending}
-              </span>
-            )}
+            <a
+              href={DOSSIER_PDF[l]}
+              className="mt-6 inline-block rounded-full px-6 py-3 text-[15px] font-medium bg-[#FBD9C9] text-[#1D1D1B]"
+            >
+              {c.dossier}
+            </a>
+            <p className="mt-6 text-[14px] text-[#B9B2AE]">{c.nextWork}</p>
           </div>
         </section>
 

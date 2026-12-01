@@ -40,7 +40,7 @@ export default async function MostHome({ params }: { params: Promise<{ lang: str
         <>
           <h2 className="namu">Works</h2>
           <ul className="list">
-            {mostWorks.map((w) => (
+            {mostWorks.filter((w) => w.slug === "mozart25").map((w) => (
               <li key={w.slug}>
                 <Link href={`/${lang}/most/${w.slug}`}>
                   <span className="code">{w.code}</span>
@@ -68,24 +68,8 @@ export default async function MostHome({ params }: { params: Promise<{ lang: str
             <Link className="pill" href={`/${lang}/cv`}>
               Open the CV
             </Link>
-          </div>
-        </>
-      ),
-    },
-    {
-      id: "contact",
-      tone: "light",
-      phase: M25.land,
-      label: "Contact",
-      content: (
-        <>
-          <h2 className="namu">Contact</h2>
-          <p className="lead">
-            <span className="ph">текст Артема</span>
-          </p>
-          <div className="row">
-            <Link className="pill" href={`/${lang}#contact`}>
-              Write to Artem
+            <Link className="pill" href={`/${lang}/dossier`}>
+              Request the dossier
             </Link>
           </div>
         </>
@@ -95,7 +79,7 @@ export default async function MostHome({ params }: { params: Promise<{ lang: str
 
   return (
     <div className="most">
-      <Jump sections={sections} phases={[M25.push, M25.reach, M25.flight, M25.land]} />
+      <Jump sections={sections} phases={[M25.push, M25.reach, M25.flight]} />
     </div>
   );
 }

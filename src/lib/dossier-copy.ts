@@ -1,15 +1,19 @@
 /**
- * Тексти сторінки повернення /[lang]/dossier (30.11.2026).
- * Про твір — слово в слово з design/icare/copy.json (en/fr) і works.ts;
- * нових текстів про творчість тут немає. Лише службові рядки (кнопки, поля,
- * повідомлення про вимір) нові — їх затверджує Артем разом з канвою.
+ * Тексти сторінки повернення /[lang]/dossier (30.11.2026; з 01.12.2026 — MOZART25).
+ * Про твір — лише факти з брифу 01.12.2026 (одноактний балет, Act One 13 хв,
+ * повна форма ≈25 хв, 13–14 танцівників у планах); описових текстів немає.
+ * Службові рядки (кнопки, поля, вимір) затверджує Артем.
  */
+import { M25 } from "@/lib/most-data";
 export type DossierLang = "en" | "fr";
 
-export const DOSSIER_PDF = ""; // [ДОСЬЄ] — поки плейсхолдер; шлях на кшталт /dossier/icare-en.pdf
+export const DOSSIER_PDF: Record<"en" | "fr", string> = {
+  en: "/dossier/mozart25-en.pdf",
+  fr: "/dossier/mozart25-fr.pdf",
+};
 export const EMAIL = "art_om@me.com";
-export const VIDEO_ID = "BOpf7s2eqVs";
-export const POSTER = "/images/matisse-icare.jpg";
+export const VIDEO_ID = "nEAiHrquJ74";
+export const POSTER = M25.flight;
 
 export const COPY: Record<
   DossierLang,
@@ -19,13 +23,10 @@ export const COPY: Record<
     titleA: string;
     titleB: string;
     meta: string;
-    lead: string;
-    p1: string;
-    credit: string;
+    nextWork: string;
     videoCaption: string;
     play: string;
     dossier: string;
-    dossierPending: string;
     replyTitle: string;
     nameLabel: string;
     houseLabel: string;
@@ -41,19 +42,15 @@ export const COPY: Record<
   }
 > = {
   en: {
-    metaTitle: "L'Envol d'Icare — Artem Hordieiev",
-    metaDesc: "L'Envol d'Icare, Igor Markevitch (1932). Video, dossier and a one-line reply.",
-    titleA: "L'Envol",
-    titleB: "d'Icare",
-    meta: "Igor Markevitch · 1932 · 27 minutes",
-    lead: "A score that Serge Lifar commissioned from Igor Markevitch in 1932 for the Paris Opera. Almost a hundred years later, it has yet to be staged.",
-    p1: "Our Icarus holds the whole universe in his heart — the flight, the sun, the father and the fall are one.",
-    credit: "Concept & choreography — Artem Hordieiev",
-    videoCaption:
-      "L'Envol d'Icare — Igor Markevitch conducting the Belgian National Orchestra (complete)",
+    metaTitle: "MOZART25 — Artem Hordieiev",
+    metaDesc: "MOZART25, one-act ballet to Mozart. Video, dossier and a one-line reply.",
+    titleA: "MOZART25",
+    titleB: "",
+    meta: "One-act ballet · Mozart, Symphony No. 25 in G minor, K. 183 · Act One staged, 13 min · full form about 25 min, 13–14 dancers, planned",
+    nextWork: "Next work: L'Envol d'Icare (Markevitch, 1932)",
+    videoCaption: "MOZART25 — Act One, teaser",
     play: "Play the video",
     dossier: "Dossier (PDF)",
-    dossierPending: "[ДОСЬЄ]",
     replyTitle: "Reply in one line",
     nameLabel: "Your name",
     houseLabel: "Your house",
@@ -63,7 +60,7 @@ export const COPY: Record<
     no: "No",
     submit: "Write the reply",
     orMail: "Or write directly to",
-    subject: "L'Envol d'Icare",
+    subject: "MOZART25",
     answerLines: {
       yes: "Yes — let's talk.",
       later: "Later — please write again.",
@@ -73,19 +70,15 @@ export const COPY: Record<
       "This page measures visits without cookies. The link in your letter carries a short code so that we know which house opened it; nothing else about you is recorded. To opt out, write to the address above.",
   },
   fr: {
-    metaTitle: "L'Envol d'Icare — Artem Hordieiev",
-    metaDesc: "L'Envol d'Icare, Igor Markevitch (1932). Vidéo, dossier et réponse en une ligne.",
-    titleA: "L'Envol",
-    titleB: "d'Icare",
-    meta: "Igor Markevitch · 1932 · 27 minutes",
-    lead: "Une partition que Serge Lifar a commandée à Igor Markevitch en 1932 pour l'Opéra de Paris. Près de cent ans plus tard, elle n'a toujours pas été portée à la scène.",
-    p1: "Notre Icare porte l'univers entier dans son cœur : le vol, le soleil, le père et la chute ne font qu'un.",
-    credit: "Conception et chorégraphie — Artem Hordieiev",
-    videoCaption:
-      "L'Envol d'Icare — Igor Markevitch dirigeant l'Orchestre national de Belgique (version complète)",
+    metaTitle: "MOZART25 — Artem Hordieiev",
+    metaDesc: "MOZART25, ballet en un acte sur Mozart. Vidéo, dossier et réponse en une ligne.",
+    titleA: "MOZART25",
+    titleB: "",
+    meta: "Ballet en un acte · Mozart, Symphonie n° 25 en sol mineur, K. 183 · Acte I monté, 13 min · forme complète d’environ 25 min, 13–14 danseurs, en projet",
+    nextWork: "Prochaine œuvre : L'Envol d'Icare (Markevitch, 1932)",
+    videoCaption: "MOZART25 — Acte I, teaser",
     play: "Lancer la vidéo",
     dossier: "Dossier (PDF)",
-    dossierPending: "[ДОСЬЄ]",
     replyTitle: "Répondre en une ligne",
     nameLabel: "Votre nom",
     houseLabel: "Votre maison",
@@ -95,7 +88,7 @@ export const COPY: Record<
     no: "Non",
     submit: "Rédiger la réponse",
     orMail: "Ou écrivez directement à",
-    subject: "L'Envol d'Icare",
+    subject: "MOZART25",
     answerLines: {
       yes: "Oui — parlons-en.",
       later: "Plus tard — merci de me réécrire.",
