@@ -54,7 +54,8 @@ export const DRAFT_FIREBIRD =
 export const DRAFT_BRAND_NB2 =
   process.env.NEXT_PUBLIC_DRAFT_BRAND_NB2 === "1" ||
   process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "design/brand-namu" ||
-  process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "design/most-predela";
+  (process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "design/most-predela" ||
+    process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "site/mozart25-osnova");
 
 /**
  * Живий прототип поєднання напрямів сайту (рішення Артема 25.11.2026):
@@ -72,7 +73,8 @@ export const DRAFT_BRAND_NB2 =
  */
 export const DRAFT_MOST =
   process.env.NEXT_PUBLIC_DRAFT_MOST === "1" ||
-  process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "design/most-predela";
+  (process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "design/most-predela" ||
+    process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "site/mozart25-osnova");
 
 /**
  * Сторінка повернення для директора, куди веде посилання з листа
