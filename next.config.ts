@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
   // out of search results too (the pages carry their own noindex).
   async headers() {
     return [
+      // Дублі (30.11.2026): будь-який хост *.vercel.app (production-аліас
+      // hordieiev.vercel.app і preview-збірки) не індексується; канонічні
+      // hordieiev.art / www.hordieiev.art цього заголовка не отримують.
+      // Перегляд preview не ламається — лише noindex. Свідомо в next.config,
+      // а не в src/proxy.ts: proxy матчить лише сторінки й конфліктує з гілками.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/imprimer/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
