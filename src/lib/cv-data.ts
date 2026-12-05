@@ -15,7 +15,7 @@ export const cvData = {
       "instagram": "https://www.instagram.com/artem_hordieiev",
       "instagramHandle": "@artem_hordieiev",
       "site": "hordieiev.art",
-      "siteUrl": "https://hordieiev.art"
+      "siteUrl": "https://www.hordieiev.art"
     },
     "facts": {
       "activeSince": "2007",
